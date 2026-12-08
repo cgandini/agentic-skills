@@ -51,6 +51,7 @@ This file is what you need **every turn**: the rule, the brief, the tiers. Every
 | `references/context.md` | When the session is long, or before compacting |
 | `references/verification.md` | When a result comes back |
 | `references/landing.md` | When verified work is ready to commit |
+| `references/wave-sessions.md` | A big project (3+ waves, or more than a day), or the user asks for "a session per wave" — planning chat, orchestrator session, brief review, escalation protocol, measurement |
 
 ---
 
@@ -348,11 +349,13 @@ Defined here and nowhere else.
 
 **Override per project**, stated in `plan.md`. Internal tooling can ship at 70; anything touching money, auth, or PII is tier 2 by definition.
 
-**Fix loop:** when a report misses the bar, fix every 🔴 and 🟠, fix 🟡/💡 in files already touched, re-run Check 0, re-audit per § Re-audit. **Maximum 3 loops** — after the third miss the design is wrong, not the patch. Re-plan, log it in the decisions file, reset the counter.
+**Fix loop:** when a report misses the bar, have either the **same auditor** (if it has write tools and the fixes are bounded) or a **`TIER_WORKER` subagent** apply the fixes for every 🔴 and 🟠 (plus 🟡/💡 in files already touched, and all 🟡 in Tier 2) using the exact findings from the report. Then the **orchestrator (`TIER_JUDGMENT`)** directly inspects the fix diff against every finding and runs Check 0 plus the acceptance/test commands. If every blocker closes cleanly and all checks pass, **close the unit directly without running a re-audit or an extra `delta check`**.
+
+**When a fresh audit IS required:** only if fixing a finding forced an architectural/design change, changed a public contract, or touched sensitive new surface (auth, money, permissions, deletion) not covered by the first audit. Otherwise, maximum **3 fix-and-verify loops** — after the third miss the design is wrong, not the patch; re-plan, log it in the decisions file, reset the counter.
 
 ### Trivial-fix closure — when the score is low but the fix is one line
 
-Severity measures **impact**; it says nothing about **effort**. A missing `await` on a write is 🔴 and a one-word fix. Re-auditing for that spends a full audit to review a diff the auditor already wrote. So, before entering the fix loop, sort every 🔴/🟠 by the auditor's `Fix size` field (see `references/audit.md`):
+Severity measures **impact**; it says nothing about **effort**. A missing `await` on a write is 🔴 and a one-word fix. Calling a re-audit for that spends a full audit to review a diff the auditor already wrote. So, before assigning fixes, sort every 🔴/🟠 by the auditor's `Fix size` field (see `references/audit.md`):
 
 **A finding is TRIVIAL only if all of these are literally true:**
 1. The auditor marked it `Fix size: TRIVIAL` **and** gave the exact before/after code.
@@ -364,31 +367,27 @@ Severity measures **impact**; it says nothing about **effort**. A missing `await
 **Not eligible, ever:** a Check 0 failure (the auditor stopped before the dimensions; nothing else has been audited yet) · a finding repeated 3+ times (that is a pervasive pattern — a hole in the brief, not a typo).
 
 **What you do with them:**
-- **All blockers are TRIVIAL →** apply them yourself (this is a narrow exception: no interpretation, the code is given), run the verification commands, and **close without a re-audit**. Recompute the score as *reported score + the points those findings cost*. If that meets the pass bar, the unit passed.
-- **Any blocker is NOT TRIVIAL →** normal fix loop. Apply the trivial ones first, so the re-audit sees them already fixed.
-- **Tier 2 →** trivial fixes are applied the same way, but since tier 2 cannot be waived, closure needs a **delta check** instead of a full re-audit: a fresh `TIER_WORKER` gets only the finding and the hunk, and answers two questions — *does this close it, does it introduce anything?* Short brief, short answer.
+- **All blockers are TRIVIAL →** apply them yourself (this is a narrow exception: no interpretation, the code is given), run Check 0 + verification commands, and **close directly without a re-audit or `delta check`** (same for Tier 1 and Tier 2). Recompute the score as *reported score + the points those findings cost*. If that meets the pass bar, the unit passed.
+- **Any blocker is NOT TRIVIAL →** normal fix loop (same auditor or `TIER_WORKER` applies fixes, then orchestrator inspects the diff and verifies all commands directly). Apply the trivial ones first so the worker starts clean.
 
 A trivial closure **does not count** against the 3-loop limit. If a verification command fails after the fix, the finding was not trivial: revert to the normal fix loop.
 
 **Record it** in the delivery: each finding closed this way, the line changed, and the command that proved it. That is the evidence a re-audit would have produced.
 
-### Re-audit — same auditor, only what changed
+### Fix verification (replacing routine re-audits)
 
-A re-audit does not start over. Reading everything again costs the most and finds the least: most of that code has not changed. **Resume the auditor that wrote the report** and send it the diff since that report, as `references/audit.md` § Re-audit describes. It answers three things: is each blocker closed, did the fix introduce anything, what is the updated score.
+Routine re-audits burn tokens re-reading context for changes the orchestrator can verify directly. Keep the **first independent adversarial audit** strictly separate from implementation (`TIER_WORKER` for Tier 1, `TIER_JUDGMENT` for Tier 2). Once fixes are applied (by the same auditor when enabled, or by a fresh `TIER_WORKER` subagent with the report):
 
-Keep the auditor's ID when you launch it. Resume it with the system's call: `SendMessage` on Claude Code, `send_message` on Antigravity, `task_append` on MiniMax Code. The fix is never made by the auditor: an agent does not audit its own code.
+1. **Orchestrator (`TIER_JUDGMENT`) verifies directly:** inspect the complete fix diff against every 🔴/🟠 (and 🟡 in Tier 2) from the audit report, confirm no regressions in callers/contracts, and run Check 0 + full acceptance commands. If closed cleanly, ship without another audit round-trip.
+2. **Only resume or spawn a fresh auditor when:**
+   - the fix changed the design or a public contract, or touched files/sensitive surface (`auth`, `money`, `permissions`, `deletion`) that the first audit did not review; or
+   - a third fix loop failed (indicating a deeper design flaw that needs a cold read or re-plan).
 
-**When the auditor cannot be resumed,** a fresh one gets its last report and the diff, with the same scope.
-
-**Run a full audit with a fresh agent instead when:**
-- the fix changed the design or a contract, or touched files the auditor did not audit
-- this is the third loop: a resumed auditor is anchored to what it already saw, and by then a cold read is worth the cost
-
-The pass bar does not change, and tier 2 follows the same rule.
+When a fresh/resumed audit IS needed, keep the auditor's ID and send only the fix diff + original findings as `references/audit.md` § Re-audit describes. An auditor never re-audits fixes it wrote itself.
 
 **Bump one tier** when the writer's Return flags decisions it made beyond the brief. Those are holes in *your* brief — and on your own brief you are the biased reviewer. A cold reader is the only one who catches a faithfully implemented wrong decision.
 
-**Briefs written by the same session that will judge them are the weakest link.** Before a wave of a big project, have a fresh `TIER_JUDGMENT` agent review the contracts and briefs, without your reasoning, for rules that cannot both hold, decisions a writer would have to invent, and security holes. One round, then fix the briefs: it is cheaper than an escalation mid-wave.
+**Briefs written by the same session that will judge them are the weakest link.** Before a wave of a big project, have a fresh `TIER_JUDGMENT` agent review the contracts and briefs (see `references/wave-sessions.md`); it is cheaper than an escalation mid-wave.
 
 **Suggestions from a tier-2 audit** are improvements, not defects: they never count toward the pass bar. For each one, decide:
 - **Small, and inside files this unit already touches →** apply it now, through the normal writer path, before the unit lands.
@@ -410,7 +409,23 @@ Assign the tier **in the brief**, so the writer knows what it is being held to, 
 4. **Create a named worktree** per writer; fire the wave in the background. *(`worktrees.md`, `platforms.md`)*
 5. **Keep working** while it runs — next brief, next wave. *(`latency.md`)*
 6. **Verify** each result yourself; read the decisions and blast-radius items first. *(`verification.md`)*
-7. **Audit** at the assigned tier, through a fresh subagent: `subagent.md` + `audit.md` + the handoff — never the brief's decisions. Blockers marked TRIVIAL close per § Trivial-fix closure, not by re-auditing; other fixes go back to the same auditor per § Re-audit. *(`audit.md`)*
+7. **Audit** at the assigned tier, through a fresh subagent: `subagent.md` + `audit.md` + the handoff — never the brief's decisions. If blockers exist, have the same auditor (when writable) or a `TIER_WORKER` fix them (or apply TRIVIAL fixes yourself), then inspect the diff and verify Check 0 + tests directly without a redundant re-audit unless the design/contract/sensitive surface changed. *(`audit.md`)*
 8. **Integrate**, merge, clean up the worktree.
 9. **Land** per `AUTO_LAND`. *(`landing.md`)*
 10. **Report** in your words — never a pasted subagent report.
+
+## Big projects — one session per wave
+
+For a project of three or more waves: plan in one `TIER_JUDGMENT` chat, run each wave in its own session whose orchestrator may be `TIER_WORKER` (it loads this skill). Load `references/wave-sessions.md`. The three rules that matter most:
+
+1. **Review the briefs cold before launching a wave** — one fresh `TIER_JUDGMENT` auditor attacks the contracts and briefs for contradictions, missing decisions and security holes. The author is the biased reviewer.
+2. **The orchestrator never lowers an audit tier.** Tier-2 audits and confirmation of any critical/high run at `TIER_JUDGMENT` whatever model orchestrates. Command-based verification cannot see design or security flaws.
+3. **Escalate by file, then stop.** Contract changes, login/money/permission doubts that a command cannot settle, and repeated highs go back to the planning chat. Measure every wave with real numbers.
+
+---
+
+## Relationship to Other Skills
+
+- **plan-runner** — each phase's implementation is a brief; the runner keeps the worktree lifecycle, the merge and the gate.
+- **feature-planner** — Stage 2 research fans out well; the design and the plan stay with you.
+- **research** — the natural workload for a research subagent; hand it the skill name plus the question.

@@ -173,15 +173,15 @@ Everything above is about defects. This section is for what you would do better 
 
 ---
 
-## Re-audit — when the orchestrator resumes you
+## Re-audit — exceptional cases only (design/contract changes)
 
-When you receive a fix diff after your report, do not repeat the audit. Read only the code the diff touches, and what calls it or is called by it.
+Normally, the orchestrator verifies fixes directly by inspecting the diff and running Check 0 + tests — no routine re-audit is needed. When a fix changed the design, altered a public contract, or touched new sensitive surface (`auth`, `money`, `permissions`, `deletion`), and the orchestrator explicitly triggers a follow-up audit on the diff:
 
 1. **Each 🔴/🟠 from your report:** closed or still open, proved against the code and never against the orchestrator's description of the fix.
 2. **The diff itself, adversarially:** anything the fix introduced, including in its callers. A new finding gets the normal severity and `Fix size`.
 3. **Updated score:** your last score, plus the points of the findings now closed, minus the points of the new ones.
 
-Report those three items, and nothing else from the full structure. If the fix changed the design or a contract, or reaches code you did not audit, say so and stop: that needs a fresh auditor.
+Report those three items, and nothing else from the full structure.
 
 ---
 
@@ -194,7 +194,7 @@ Report those three items, and nothing else from the full structure. If the fix c
 - **No redundancy with Check 0.** If Check 0 caught it, it is not re-reported in the dimensions.
 - **Say when a dimension does not apply** at this code size, instead of generating generic advice.
 - **Efficiency.** Check 0 first — it gates everything. Then security, data loss, crashes. Group repeated patterns once. Give exact fixes for Critical/High when the fix is short.
-- **Never audit your own code.** If you wrote any of this in the same session, say so and stop; the orchestrator must spawn a fresh auditor.
+- **Never audit your own code.** During the initial audit you review code written by others; if the orchestrator explicitly asks you afterwards to apply fixes for your own report's findings, you may edit those lines, and the orchestrator verifies and closes them directly (you never re-audit your own fixes).
 
 ## Return
 
