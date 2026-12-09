@@ -1,0 +1,25 @@
+{
+  "send_mode": "manual",
+  "channels": {
+    "instagram": {
+      "account": "<COMPLETAR / FILL IN: la cuenta de Instagram de la marca desde la que se mandan los mensajes, por ejemplo @cafe.ejemplo / the brand's Instagram account the messages go out from, for example @cafe.example>",
+      "daily_limit": 10,
+      "browser": "chrome",
+      "status": "active"
+    },
+    "linkedin": {
+      "account": "<COMPLETAR / FILL IN: el nombre del perfil o de la página de LinkedIn desde la que se mandan, por ejemplo Juan Pérez. Si no usás LinkedIn, borrá este bloque entero / the LinkedIn profile or page name the messages go out from, for example John Smith. If you do not use LinkedIn, delete this whole block>",
+      "daily_limit": 10,
+      "browser": "chrome",
+      "status": "active"
+    }
+  },
+  "wait_seconds": {
+    "min": 45,
+    "max": 90
+  },
+  "follow_after_send": false,
+  "min_followers": 0,
+  "rules_file": "outreach-rules.md",
+  "max_batches_per_day": 1
+}

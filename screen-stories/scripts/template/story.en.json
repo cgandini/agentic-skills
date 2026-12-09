@@ -1,0 +1,11 @@
+{
+  "brand": "__BRAND__",
+  "source": "__SOURCE__",
+  "texts": [
+    { "txt": "Hook of 3 to 6 words.", "at": 0.3, "fin": 3.9, "size": 112 },
+    { "txt": "One idea in one sentence.", "at": 3.9, "fin": 14, "size": 84 },
+    { "txt": "Closing.", "last": 3, "free": true, "size": 168 }
+  ],
+  "music": { "track": "__TRACK__", "start": 0 },
+  "poster_s": 2.5
+}

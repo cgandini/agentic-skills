@@ -1,0 +1,122 @@
+{
+  "home_missing": {
+    "es": "Falta WEEKLY_SOCIAL_HOME: exportá la ruta de tu carpeta de trabajo (la que tiene config.json y brands/).",
+    "en": "WEEKLY_SOCIAL_HOME is not set: export the path of your workspace folder (the one with config.json and brands/)."
+  },
+  "config_invalid": {
+    "es": "config.json no es un JSON válido ({0}): {1}",
+    "en": "config.json is not valid JSON ({0}): {1}"
+  },
+  "placeholders": {
+    "es": "Falta completar {0}: todavía tiene valores que dicen COMPLETAR / FILL IN. Completalos y volvé a correr.",
+    "en": "{0} is not finished: it still has values that say COMPLETAR / FILL IN. Fill them in and run again."
+  },
+  "brand_cfg_missing": {
+    "es": "No existe {0}. Copiá stories.example.json de la skill a esa ruta y completalo.",
+    "en": "{0} does not exist. Copy stories.example.json from the skill to that path and fill it in."
+  },
+  "status_not_ready": {
+    "es": "El status de {0} es \"{1}\": completá lo que falta y poné \"status\": \"ready\".",
+    "en": "The status of {0} is \"{1}\": finish what is missing and set \"status\": \"ready\"."
+  },
+  "source_missing": {
+    "es": "No encuentro esa fuente (sources[].id) en stories.json: {0}",
+    "en": "That source (sources[].id) is not in stories.json: {0}"
+  },
+  "music_dir_missing": {
+    "es": "Poné tu música en la carpeta music.dir de config.json (la carpeta tiene que existir y tener al menos un archivo de audio).",
+    "en": "Put your music in the folder set as music.dir in config.json (the folder must exist and hold at least one audio file)."
+  },
+  "music_empty": {
+    "es": "Poné tu música en la carpeta music.dir de config.json: {0} no tiene archivos de audio ({1}).",
+    "en": "Put your music in the folder set as music.dir in config.json: {0} has no audio files ({1})."
+  },
+  "track_abs_missing": {
+    "es": "No encuentro la pista: {0}",
+    "en": "Track not found: {0}"
+  },
+  "track_not_found": {
+    "es": "No encuentro la pista \"{0}\" en {1}. Archivos: {2}",
+    "en": "Track \"{0}\" not found in {1}. Files: {2}"
+  },
+  "duration_range": {
+    "es": "La duración ({0} s) está fuera del rango de stories.json: {1}",
+    "en": "The duration ({0} s) is outside the range in stories.json: {1}"
+  },
+  "gsap_missing": {
+    "es": "Falta GSAP: corré scripts/setup.sh una vez (lo baja de npm).",
+    "en": "GSAP is missing: run scripts/setup.sh once (it downloads it from npm)."
+  },
+  "font_missing": {
+    "es": "No encuentro la tipografía de theme.fonts.{0}.file: {1}",
+    "en": "Font not found for theme.fonts.{0}.file: {1}"
+  },
+  "camera_mode": {
+    "es": "camera en story.json: usá \"auto\", una lista de keyframes o {mode, keyframes}.",
+    "en": "camera in story.json: use \"auto\", a keyframes list or {mode, keyframes}."
+  },
+  "footnote_chip": {
+    "es": "footnote y chip comparten la fila del logo cuando theme.frame.to_bottom está activo: usá uno solo.",
+    "en": "footnote and chip share the logo row when theme.frame.to_bottom is set: use only one."
+  },
+  "unresolved": {
+    "es": "Quedaron marcadores sin reemplazar en la plantilla: {0}",
+    "en": "Unresolved placeholders in the template: {0}"
+  },
+  "warn_bottom": {
+    "es": "AVISO: el borde inferior del marco ({0}) cae dentro de la zona segura de abajo ({1}); recortá más la captura.",
+    "en": "WARNING: frame bottom {0} is inside the bottom safe zone ({1}); crop shorter."
+  },
+  "warn_crop": {
+    "es": "AVISO: la captura {0}x{1} es más ancha que la caja de {2}x{3}: se cortan {4} px de los costados; grabala más alta (proporción {2}:{3}).",
+    "en": "WARNING: crop {0}x{1} is wider than the {2}x{3} box: {4} px of its sides are cut; record it taller (aspect {2}:{3})."
+  },
+  "invalid_brand": {
+    "es": "brand '{0}' no es válido: solo minúsculas, números y guiones.",
+    "en": "brand '{0}' is not valid: lowercase letters, digits and hyphens only."
+  },
+  "invalid_key": {
+    "es": "key '{0}' no es válido: solo minúsculas, números y guiones.",
+    "en": "key '{0}' is not valid: lowercase letters, digits and hyphens only."
+  },
+  "invalid_week": {
+    "es": "week '{0}' no es válida: tiene que ser AAAA-Wss, por ejemplo 2026-W48.",
+    "en": "week '{0}' is not valid: it must be YYYY-Www, for example 2026-W48."
+  },
+  "invalid_source": {
+    "es": "source id '{0}' no es válido: solo letras, números, guiones y guiones bajos.",
+    "en": "source id '{0}' is not valid: letters, digits, hyphens and underscores only."
+  },
+  "story_exists": {
+    "es": "{0} ya existe, no se sobrescribe.",
+    "en": "{0} already exists, not overwriting."
+  },
+  "new_story_usage": {
+    "es": "uso: new-story.sh <marca> <semana> <clave> [id-de-fuente]",
+    "en": "usage: new-story.sh <brand> <week> <key> [source-id]"
+  },
+  "setup_no_npm": {
+    "es": "Falta npm: instalá Node.js (https://nodejs.org) y volvé a correr setup.sh.",
+    "en": "npm is missing: install Node.js (https://nodejs.org) and run setup.sh again."
+  },
+  "setup_no_ffmpeg": {
+    "es": "Aviso: no encuentro ffmpeg (brew install ffmpeg). Lo vas a necesitar para armar el video.",
+    "en": "Warning: ffmpeg not found (brew install ffmpeg). You will need it to build the video."
+  },
+  "setup_no_python": {
+    "es": "Aviso: no encuentro python3.",
+    "en": "Warning: python3 not found."
+  },
+  "setup_next": {
+    "es": "Siguiente paso: instalá Playwright si no lo tenés (npm i playwright && npx playwright install chromium) y poné la ruta de su node_modules en tools.node_path de config.json.",
+    "en": "Next step: install Playwright if you do not have it (npm i playwright && npx playwright install chromium) and set the path of its node_modules in tools.node_path of config.json."
+  },
+  "env_no_playwright": {
+    "es": "env.sh: no encuentro Playwright (NODE_PATH={0}). Instalalo (npm i playwright && npx playwright install chromium) y poné la ruta de su node_modules en tools.node_path de config.json.",
+    "en": "env.sh: Playwright not found (NODE_PATH={0}). Install it (npm i playwright && npx playwright install chromium) and set the path of its node_modules in tools.node_path of config.json."
+  },
+  "story_missing": {
+    "es": "No existe {0}. Creala con new-story.sh <marca> <semana> <clave>.",
+    "en": "{0} does not exist. Create it with new-story.sh <brand> <week> <key>."
+  }
+}

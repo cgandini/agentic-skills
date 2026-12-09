@@ -1,6 +1,6 @@
 ---
 name: plan-runner
-description: Outer loop that executes a multi-phase development plan end to end. Use when the user provides a master plan to implement, asks to "execute the plan", "continue until the plan is finished", or wants a large feature built phase by phase with isolated git worktrees and a quality gate between phases. Creates or validates the master plan, generates a mini-plan per phase, runs each phase as a delegate brief inside its own worktree, verifies at runtime, merges each phase into a plan branch, and lands main once at the end, following `delegate`'s `AUTO_LAND` setting (with `AUTO_LAND: false` it stops and asks before landing on main). Absorbs the git worktree lifecycle rules.
+description: Outer loop that executes a multi-phase development plan end to end. Use when the user provides a master plan to implement, asks to "execute the plan", "continue until the plan is finished" ("ejecutá el plan", "seguí hasta terminar el plan"), or wants a large feature built phase by phase with isolated git worktrees and a quality gate between phases. Creates or validates the master plan, generates a mini-plan per phase, runs each phase as a delegate brief inside its own worktree, verifies at runtime, merges each phase into a plan branch, and lands main once at the end, following `delegate`'s `AUTO_LAND` setting (with `AUTO_LAND: false` it stops and asks before landing on main). Absorbs the git worktree lifecycle rules.
 ---
 
 # Plan Runner

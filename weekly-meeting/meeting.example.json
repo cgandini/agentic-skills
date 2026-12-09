@@ -1,0 +1,16 @@
+{
+  "bible": "<COMPLETAR / FILL IN: ruta al bible.md de la marca, desde tu carpeta de trabajo, por ejemplo brands/mi-marca/bible.md / path to the brand's bible.md, from your working folder, for example brands/my-brand/bible.md>",
+  "voice": "<COMPLETAR / FILL IN: ruta a voice.md de la marca, por ejemplo brands/mi-marca/voice.md / path to the brand's voice.md, for example brands/my-brand/voice.md>",
+  "pillars": "<COMPLETAR / FILL IN: ruta a pillars.md de la marca, por ejemplo brands/mi-marca/pillars.md / path to the brand's pillars.md, for example brands/my-brand/pillars.md>",
+  "week_dir": "brands/{slug}/weeks/{week}",
+  "has_blog": "<COMPLETAR / FILL IN: true si la marca tiene blog, false si no / true if the brand has a blog, false if not>",
+  "blocks": ["blog", "social", "ads", "funding", "web"],
+  "agents": {
+    "research": "general-purpose",
+    "critic": "general-purpose",
+    "production": "general-purpose"
+  },
+  "session_title": "Weekly meeting {brand} · {week}",
+  "extra_steps_file": null,
+  "commit_at_close": false
+}

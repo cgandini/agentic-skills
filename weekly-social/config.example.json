@@ -1,0 +1,34 @@
+{
+  "owner_name": "Juan Pérez",
+  "language": "es-AR",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "brands": [
+    "<COMPLETAR / FILL IN: el slug de tu marca, en minúsculas y con guiones, igual que su carpeta en brands/ (ej. mi-marca) / your brand slug, lowercase with hyphens, same as its folder in brands/ (e.g. my-brand)>"
+  ],
+  "shared_dir": null,
+  "music": {
+    "dir": null,
+    "log": null
+  },
+  "models": {
+    "design": "opus",
+    "production": "sonnet",
+    "research": "sonnet",
+    "audit": "opus"
+  },
+  "effort": {
+    "design": "high"
+  },
+  "tools": {
+    "node_path": null,
+    "chrome_bin": null
+  },
+  "postiz": {
+    "calls_per_hour": 30,
+    "reads_per_day": 25
+  },
+  "browser": {
+    "lock_file": null,
+    "lock_minutes": 60
+  }
+}

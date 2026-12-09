@@ -59,6 +59,7 @@ test('correos: permite noreply y example, marca el resto', () => {
   const r = run({ 'a.md': 'a@example.org noreply@algo.com real@gmail.com' });
   assert.equal(r.findings.length, 1);
   assert.match(r.findings[0].msg, /correo/);
+  assert.match(r.findings[0].msg, /email/);
 });
 
 test('teléfonos: marca separados y con +, ignora fechas, hex, versiones e ids', () => {
@@ -130,11 +131,20 @@ test('sin lista privada: código 2 y mensaje', () => {
   const res = spawnSync('node', [SCRIPT, root], { env: { ...process.env, PRIVATE_TERMS: path.join(root, 'no-existe.txt') }, encoding: 'utf8' });
   assert.equal(res.status, 2);
   assert.match(res.stderr, /lista privada/);
+  assert.match(res.stderr, /private terms list/);
 });
 
-test('CLI: código 1 e informe archivo:línea', () => {
+test('CLI: código 1 e informe archivo:línea, en castellano e inglés', () => {
   const { root, termsPath } = fixture({ 'a.md': 'ok\nescribí a juan@gmail.com' });
   const res = spawnSync('node', [SCRIPT, root], { env: { ...process.env, PRIVATE_TERMS: termsPath }, encoding: 'utf8' });
   assert.equal(res.status, 1);
-  assert.match(res.stdout, /a\.md:2: dirección de correo/);
+  assert.match(res.stdout, /a\.md:2: dirección de correo \/ email address/);
+  assert.match(res.stdout, /hallazgo\(s\) \/ finding\(s\)/);
+});
+
+test('CLI limpio: mensaje en los dos idiomas', () => {
+  const { root, termsPath } = fixture({ 'a.md': 'todo bien' });
+  const res = spawnSync('node', [SCRIPT, root], { env: { ...process.env, PRIVATE_TERMS: termsPath }, encoding: 'utf8' });
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, /Sin hallazgos.*No findings/);
 });

@@ -2,31 +2,49 @@
 
 Una versión por repositorio, con etiquetas de git. Cada `SKILL.md` lleva además su propia versión en el encabezado.
 
+One version per repository, tagged in git. Each `SKILL.md` also carries its own version in its header.
+
 ## [Unreleased]
 
-### Agregado
+### Agregado / Added
 
-- Skills nuevas: `social-ops`, `story-videos`, `tanda`, `reunion-semanal`, `texto-humano` y `plan-runner`.
-- Contrato común de configuración. Los valores de cada persona viven fuera de las skills, en tres lugares: `~/.config/social-ops/postiz.env`, `config.json` en la carpeta de trabajo (`$SOCIAL_OPS_HOME`) y `brands/<slug>/`.
+- Skills nuevas: `weekly-social`, `screen-stories`, `daily-outreach`, `weekly-meeting`, `human-text` y `plan-runner`.
+  New skills: `weekly-social`, `screen-stories`, `daily-outreach`, `weekly-meeting`, `human-text` and `plan-runner`.
+- Contrato común de configuración. Los valores de cada persona viven fuera de las skills, en tres lugares: `~/.config/weekly-social/postiz.env`, `config.json` en la carpeta de trabajo (`$WEEKLY_SOCIAL_HOME`; la variable vieja `SOCIAL_OPS_HOME` sigue funcionando como alias) y `brands/<slug>/`.
+  Shared configuration contract. Each person's values live outside the skills, in three places: `~/.config/weekly-social/postiz.env`, `config.json` in the workspace folder (`$WEEKLY_SOCIAL_HOME`; the old `SOCIAL_OPS_HOME` still works as an alias) and `brands/<slug>/`.
 - Cada `SKILL.md` que lee datos propios lleva las secciones "Configuration — what you change" y "First run", y trae su `*.example.json` con valores neutros.
-- `social-ops/scripts/doctor.mjs`: revisa la configuración y avisa en castellano qué falta.
-- `docs/`: `instalar.md`, `requisitos.md`, `primera-marca.md` y `configuracion.md`.
-- `THIRD_PARTY.md` con los componentes de terceros y sus licencias.
-- `tools/check-private.mjs` y su prueba: control previo a publicar (términos privados, rutas, correos, teléfonos, IPv4, claves, el marcador de campo pendiente, archivos prohibidos).
+- `weekly-social/scripts/doctor.mjs`: revisa la configuración y avisa qué falta, en el idioma de `config.json`.
+  `weekly-social/scripts/doctor.mjs`: checks the configuration and says what is missing, in the language set in `config.json`.
+- `docs/es/` y `docs/en/`: `install.md`, `requirements.md`, `first-brand.md` y `configuration.md`, con los mismos nombres en los dos idiomas.
+  `docs/es/` and `docs/en/`: `install.md`, `requirements.md`, `first-brand.md` and `configuration.md`, same file names in both languages.
+- Un `README.md` bilingüe (castellano primero, inglés después) en cada skill.
+  A bilingual `README.md` (Spanish first, English second) in every skill.
+- `THIRD_PARTY.md` con los componentes de terceros y sus licencias, en castellano y en inglés.
+  `THIRD_PARTY.md` with third-party components and their licenses, in Spanish and English.
+- `tools/check-private.mjs` y su prueba: control previo a publicar (términos privados, rutas, correos, teléfonos, IPv4, claves, el marcador de campo pendiente, archivos prohibidos). La salida está en castellano y en inglés.
+  `tools/check-private.mjs` and its test: pre-publish check (private terms, paths, emails, phone numbers, IPv4, keys, the fill-in marker, forbidden files). Output in Spanish and English.
+- `human-text` trabaja en castellano y en inglés, con patrones propios para cada idioma en `references/`.
+  `human-text` works in Spanish and English, with its own patterns for each language in `references/`.
 
-### Cambiado
+### Cambiado / Changed
 
+- Renombrado al inglés (`social-ops` a `weekly-social`, `story-videos` a `screen-stories`, `tanda` a `daily-outreach`, `reunion-semanal` a `weekly-meeting`, `texto-humano` a `human-text`); todo lo que lee una persona, en castellano y en inglés.
+  Renamed to English (`social-ops` to `weekly-social`, `story-videos` to `screen-stories`, `tanda` to `daily-outreach`, `reunion-semanal` to `weekly-meeting`, `texto-humano` to `human-text`); everything for people, in English and Spanish.
 - El `README.md` de la raíz ahora es el índice del repositorio. El de `delegate` pasó a `delegate/README.md`.
-- `tanda` ahora arma la lista y deja el envío a mano por defecto (`send_mode: "manual"`).
-- `story-videos` queda declarada solo Mac en esta versión.
+  The root `README.md` is now the repository index. The `delegate` one moved to `delegate/README.md`.
+- `daily-outreach` ahora arma la lista y deja el envío a mano por defecto (`send_mode: "manual"`).
+  `daily-outreach` now builds the list and leaves sending to you by default (`send_mode: "manual"`).
+- `screen-stories` queda declarada solo Mac en esta versión.
+  `screen-stories` is declared Mac-only in this version.
 
-### No incluido
+### No incluido / Not included
 
-- Música y `gsap.min.js`: no se redistribuyen. `story-videos/scripts/setup.sh` baja GSAP; la música la ponés vos.
+- Música y `gsap.min.js`: no se redistribuyen. `screen-stories/scripts/setup.sh` baja GSAP; la música la ponés vos.
+  Music and `gsap.min.js`: not redistributed. `screen-stories/scripts/setup.sh` downloads GSAP; you supply the music.
 
 ## 1.x (`delegate`)
 
-Según `git log`:
+Según `git log` / According to `git log`:
 
 - 2026-12-08: sincronizada con la última versión (sesiones por ola, ciclo de arreglos sin re-auditorías de rutina).
 - 2026-11-12: los auditores de nivel 2 proponen mejoras, no solo defectos.

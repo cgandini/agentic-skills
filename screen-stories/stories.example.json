@@ -1,0 +1,78 @@
+{
+  "brand": "example-brand",
+  "language": "en-US",
+  "status": "needs-owner: <COMPLETAR / FILL IN: completá este archivo y cambiá esto por ready / fill in this file and change this to ready>",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "safe": {
+    "top": 250,
+    "bottom": 280
+  },
+  "duration": {
+    "default": 22,
+    "min": 15,
+    "max": 25
+  },
+  "theme": {
+    "bg": "#F5F5F0",
+    "ink": "#1F2933",
+    "accent": "#2F6FED",
+    "pill": {
+      "bg": "#1F2933",
+      "ink": "#FFFFFF"
+    },
+    "frame": {
+      "bg": "#FFFFFF",
+      "radius": 56,
+      "border": "rgba(31,41,51,.14)",
+      "to_bottom": false
+    },
+    "fonts": {
+      "title": {
+        "family": "My Font",
+        "file": "<COMPLETAR / FILL IN: ruta a tu tipografía / path to your font file>",
+        "weight": 700
+      },
+      "body": {
+        "family": "My Font",
+        "file": "<COMPLETAR / FILL IN: ruta a tu tipografía / path to your font file>",
+        "weight": 500
+      }
+    },
+    "logo": null,
+    "logo_text": {
+      "text": "example-brand",
+      "cursor": null,
+      "font": "title",
+      "weight": 700,
+      "letter_spacing_em": -0.02
+    }
+  },
+  "labels": {
+    "free": "Free.",
+    "paid": "PRO"
+  },
+  "claims": "Antes de escribir algo sobre planes, precios o qué es gratis, confirmalo con la persona dueña de la marca o con la página de precios. / Before writing anything about plans, prices or what is free, confirm it with the brand owner or the pricing page.",
+  "audio": {
+    "music_volume": 0.35,
+    "click_volume": 0.5,
+    "target_mean_volume_db": -27
+  },
+  "sources": [
+    {
+      "id": "demo",
+      "url": "<COMPLETAR / FILL IN: URL pública (o de pruebas) de lo que querés grabar / public (or test) URL of what you want to record>",
+      "auth": "none",
+      "saves_data": false,
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "hide_selectors": [],
+      "notes": "Qué muestra esta pantalla y qué nunca hay que tocar (por ejemplo: no apretar Publicar ni Comprar). / What this screen shows and what must never be touched (for example: do not press Publish or Buy)."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "<COMPLETAR / FILL IN: slug de la marca, igual que el nombre de esta carpeta / brand slug, same as this folder name>",
+  "name": "<COMPLETAR / FILL IN: nombre de la marca / brand name>",
+  "status": "active",
+  "language": "<COMPLETAR / FILL IN: idioma de los textos publicados, ej. es-AR / language of the published copy, e.g. en-US>",
+  "register": null,
+  "emoji_policy": null,
+  "hashtags": {
+    "instagram": {
+      "min": null,
+      "max": null
+    },
+    "linkedin": {
+      "min": null,
+      "max": null
+    }
+  },
+  "cadence": {
+    "posts_per_week": null,
+    "stories_per_week": null,
+    "reserved_slots": 1,
+    "days": [],
+    "times": {}
+  },
+  "reel": {
+    "width": 1080,
+    "height": 1350,
+    "min_seconds": null,
+    "max_seconds": null
+  },
+  "feed": {
+    "cover_keep_clear": {
+      "top_right_px": null,
+      "bottom_left_px": null
+    }
+  },
+  "channels": {
+    "instagram": {
+      "handle": "<COMPLETAR / FILL IN: usuario de la cuenta, ej. @mi-marca / account handle, e.g. @my-brand>",
+      "postiz_integration_id": "<COMPLETAR / FILL IN: id del canal en Postiz (node scripts/postiz.mjs channels) / Postiz channel id (node scripts/postiz.mjs channels)>",
+      "status": "planned",
+      "handle_check": true
+    }
+  },
+  "design_system": {
+    "path": "",
+    "tokens": "",
+    "fonts": [],
+    "logos": [],
+    "social_templates": []
+  },
+  "forbidden": [],
+  "forbidden_terms": [],
+  "cta": {
+    "default": "",
+    "link": ""
+  },
+  "open_items": [],
+  "media_host": null
+}

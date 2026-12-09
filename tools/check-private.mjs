@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Revisa el repositorio antes de publicar. Sin dependencias.
+// Checks the repository before publishing. No dependencies.
+// La salida está en castellano y en inglés / Output is in Spanish and English: "archivo:línea: motivo / reason".
 //
-// Uso:   node tools/check-private.mjs [carpeta]
-// Env:   PRIVATE_TERMS=ruta   lista privada (por defecto ~/.config/agentic-skills/private-terms.txt)
-// Salida: 0 sin hallazgos, 1 con hallazgos, 2 si falta la lista privada.
+// Uso / Usage:   node tools/check-private.mjs [carpeta / folder]
+// Env:   PRIVATE_TERMS=ruta   lista privada / private list (por defecto / default ~/.config/agentic-skills/private-terms.txt)
+// Salida / Exit: 0 sin hallazgos / clean, 1 con hallazgos / findings, 2 si falta la lista privada / private list missing.
 //
 // Heurísticas (pensadas para pocos falsos positivos):
 //  1. Términos privados: palabra entera, sin importar mayúsculas, con bordes Unicode
@@ -101,33 +103,46 @@ export function phoneHits(line) {
   return hits;
 }
 
+// Si se escanea una subcarpeta de un repositorio git, las reglas por ruta (docs/, tools/, README.md raíz)
+// se aplican sobre la ruta desde la raíz del repositorio / path rules use the repo-relative path.
+function repoPrefix(root, useGit) {
+  if (!useGit) return '';
+  try {
+    const top = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8').trim();
+    const rel = path.relative(fs.realpathSync(top), fs.realpathSync(root)).split(path.sep).join('/');
+    return rel && !rel.startsWith('..') ? `${rel}/` : '';
+  } catch { return ''; }
+}
+
 export function scan({ root, termsPath, useGit = true } = {}) {
   root = path.resolve(root);
   const findings = [];
   const add = (file, line, msg) => findings.push({ file, line, msg });
 
   if (!termsPath || !fs.existsSync(termsPath)) {
-    return { code: 2, findings, error: `No encuentro la lista privada de términos: ${termsPath || '(sin ruta)'}. Creala (un término por línea, # para comentarios) o indicá otra ruta con PRIVATE_TERMS.` };
+    return { code: 2, findings, error: `No encuentro la lista privada de términos: ${termsPath || '(sin ruta)'}. Creala (un término por línea, # para comentarios) o indicá otra ruta con PRIVATE_TERMS.\nCannot find the private terms list: ${termsPath || '(no path)'}. Create it (one term per line, # for comments) or point to another file with PRIVATE_TERMS.` };
   }
   const terms = loadTerms(termsPath).map((t) => ({ t, re: termRegex(t) }));
   const files = listFiles(root, useGit);
+  const prefix = repoPrefix(root, useGit);
 
-  for (const rel of files) {
+  for (const relLocal of files) {
+    const rel = prefix + relLocal; // ruta desde la raíz del repo / repo-relative path
     const base = path.posix.basename(rel);
     const dir = path.posix.dirname(rel);
     // 8. archivos prohibidos
-    if (/\.bak/i.test(base)) add(rel, 0, 'archivo de respaldo (.bak) que no debe publicarse');
-    if (base === 'gsap.min.js') add(rel, 0, 'gsap.min.js no se redistribuye: lo baja story-videos/scripts/setup.sh');
+    if (/\.bak/i.test(base)) add(rel, 0, 'archivo de respaldo (.bak) que no debe publicarse / backup file (.bak) that must not be published');
+    if (base === 'gsap.min.js') add(rel, 0, 'gsap.min.js no se redistribuye: lo baja screen-stories/scripts/setup.sh / gsap.min.js is not redistributed: screen-stories/scripts/setup.sh downloads it');
     if (/\.(mp3|wav)$/i.test(base)) {
       const stem = base.replace(/\.[^.]+$/, '');
-      const siblings = fs.readdirSync(path.join(root, dir === '.' ? '' : dir));
-      if (!siblings.includes(`${stem}-SOURCE.md`)) add(rel, 0, `audio sin ${stem}-SOURCE.md al lado que diga de dónde sale y con qué licencia`);
+      const siblings = fs.readdirSync(path.join(root, path.posix.dirname(relLocal) === '.' ? '' : path.posix.dirname(relLocal)));
+      if (!siblings.includes(`${stem}-SOURCE.md`)) add(rel, 0, `audio sin ${stem}-SOURCE.md al lado que diga de dónde sale y con qué licencia / audio without ${stem}-SOURCE.md next to it saying where it comes from and its license`);
     }
     // 9. términos privados en el nombre del archivo o de una carpeta
-    for (const { t, re } of terms) if (re.test(rel)) add(rel, 0, `término privado "${t}" en el nombre del archivo o de una carpeta`);
+    for (const { t, re } of terms) if (re.test(rel)) add(rel, 0, `término privado "${t}" en el nombre del archivo o de una carpeta / private term "${t}" in a file or folder name`);
 
     if (SELF_FILES.has(rel)) continue;
-    const abs = path.join(root, rel);
+    const abs = path.join(root, relLocal);
     let buf;
     try { if (fs.statSync(abs).size > MAX_BYTES) continue; buf = fs.readFileSync(abs); } catch { continue; }
     if (buf.subarray(0, 8000).includes(0)) continue;
@@ -138,26 +153,26 @@ export function scan({ root, termsPath, useGit = true } = {}) {
 
     lines.forEach((line, i) => {
       const n = i + 1;
-      if (checkTerms) for (const { t, re } of terms) if (re.test(line)) add(rel, n, `término privado "${t}"`);
-      if (RE_USERS.test(line)) add(rel, n, 'ruta personal (/Users/ o /home/)');
+      if (checkTerms) for (const { t, re } of terms) if (re.test(line)) add(rel, n, `término privado "${t}" / private term "${t}"`);
+      if (RE_USERS.test(line)) add(rel, n, 'ruta personal (/Users/ o /home/) / personal path (/Users/ or /home/)');
       for (const m of line.matchAll(RE_EMAIL)) {
         const [local, domain] = [m[0].slice(0, m[0].lastIndexOf('@')), m[0].slice(m[0].lastIndexOf('@') + 1).toLowerCase()];
         if (local.toLowerCase() === 'noreply' || domain === 'example.com' || domain === 'example.org') continue;
-        add(rel, n, 'dirección de correo');
+        add(rel, n, 'dirección de correo / email address');
       }
-      if (phoneHits(line).length) add(rel, n, 'número que parece un teléfono');
+      if (phoneHits(line).length) add(rel, n, 'número que parece un teléfono / number that looks like a phone number');
       for (const m of line.matchAll(RE_IPV4)) {
         const ip = m[1];
         if (ip === '127.0.0.1' || ip === '0.0.0.0') continue;
-        if (ip.split('.').every((o) => Number(o) <= 255)) add(rel, n, `dirección IPv4 ${ip}`);
+        if (ip.split('.').every((o) => Number(o) <= 255)) add(rel, n, `dirección IPv4 / IPv4 address ${ip}`);
       }
       if (!isLock) {
-        if (RE_KEYS.some((r) => r.test(line))) add(rel, n, 'cadena con forma de clave (sk-, ghp_, xox)');
+        if (RE_KEYS.some((r) => r.test(line))) add(rel, n, 'cadena con forma de clave (sk-, ghp_, xox) / string shaped like a key (sk-, ghp_, xox)');
         for (const m of line.matchAll(RE_RUN)) {
-          if (/[A-Za-z]/.test(m[0]) && /\d/.test(m[0])) { add(rel, n, 'cadena larga que parece una clave o un hash'); break; }
+          if (/[A-Za-z]/.test(m[0]) && /\d/.test(m[0])) { add(rel, n, 'cadena larga que parece una clave o un hash / long string that looks like a key or a hash'); break; }
         }
       }
-      if (!completarOk && line.includes('<COMPLETAR')) add(rel, n, '<COMPLETAR fuera de un *.example.json o de docs/');
+      if (!completarOk && line.includes('<COMPLETAR')) add(rel, n, '<COMPLETAR fuera de un *.example.json, de docs/ o de templates/ / <COMPLETAR outside a *.example.json, docs/ or templates/');
     });
   }
   return { code: findings.length ? 1 : 0, findings };
@@ -167,9 +182,9 @@ function main() {
   const root = process.argv[2] || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const res = scan({ root, termsPath: defaultTermsPath() });
   if (res.code === 2) { console.error(res.error); process.exit(2); }
-  if (!res.findings.length) { console.log('Sin hallazgos: el repositorio está limpio.'); return; }
+  if (!res.findings.length) { console.log('Sin hallazgos: el repositorio está limpio. / No findings: the repository is clean.'); return; }
   for (const f of res.findings) console.log(`${f.file}:${f.line}: ${f.msg}`);
-  console.log(`\n${res.findings.length} hallazgo(s). No publiques hasta resolverlos.`);
+  console.log(`\n${res.findings.length} hallazgo(s) / finding(s). No publiques hasta resolverlos. / Do not publish until they are resolved.`);
   process.exit(1);
 }
 
