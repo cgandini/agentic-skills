@@ -1,0 +1,8 @@
+# GSAP is downloaded by scripts/setup.sh (GSAP Standard License, not redistributable under MIT)
+scripts/template/gsap.min.js
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+scripts/template/package.json
+scripts/template/package-lock.json

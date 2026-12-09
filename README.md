@@ -1,138 +1,75 @@
-# `delegate` — Agentic Orchestration Skill (Judgment vs. Execution)
+# agentic-skills
 
 **By Carolina L. Gandini, PhD** — Co-Founder @ [Imagine AI](https://imagineai.space) & Founder @ Padeler  
 [LinkedIn](https://www.linkedin.com/in/carolina-gandini/) · [Interactive Guide in Spanish (`imagineai.space/recursos/delegate/`)](https://imagineai.space/recursos/delegate/) · [Raw Specification (`SKILL.md`)](https://imagineai.space/recursos/delegate/SKILL.md)
 
 ---
 
-## EN · Overview & Problem
+## ES · Qué es esto
 
-Most teams adopt AI coding assistants without adapting their orchestration model. In long sessions, the lead agent reads dozens of files, logs, and docs, quickly filling its context window. The consequences are predictable: reasoning degradation, forgotten constraints, hallucinations, and high token churn.
+Son las skills que uso para llevar las redes de mis marcas con Claude Code. Las armé para el curso de redes con IA y las dejé genéricas: ninguna trae mis marcas, mis cuentas ni mis rutas. Lo tuyo lo cargás vos en tu propia carpeta de trabajo.
 
-**`delegate`** is a production-tested orchestration skill that enforces a strict separation:
+| Skill | Qué hace | Para quién | Necesita configuración | Estado |
+|---|---|---|---|---|
+| [`delegate`](delegate/README.md) | Reparte el trabajo entre un modelo que decide y modelos más baratos que ejecutan | Quien trabaja con agentes de IA en proyectos largos | No | Publicada |
+| [`plan-runner`](plan-runner/) | Ejecuta un plan de desarrollo por fases, cada una en su rama aislada | Quien programa con agentes y tiene un plan grande | No | En preparación |
+| [`social-ops`](social-ops/) | Flujo semanal de redes: medir, investigar, escribir, producir, revisar, programar en Postiz y verificar | Quien maneja una o varias marcas en redes | Sí | En preparación |
+| [`story-videos`](story-videos/) | Historias de Instagram a partir de grabaciones de pantallas reales (solo Mac en esta versión) | Quien muestra un producto o servicio en pantalla | Sí | En preparación |
+| [`tanda`](tanda/) | Arma la lista de mensajes del día y espera tu aprobación en el chat. Por defecto vos los enviás a mano | Quien busca clientes por mensajes directos | Sí | En preparación |
+| [`reunion-semanal`](reunion-semanal/) | La reunión de los lunes: repaso, propuestas, crítica, producción, revisión y programación | Quien planifica la semana de sus marcas | Sí | En preparación |
+| [`texto-humano`](texto-humano/) | Saca de un texto en castellano las marcas de escritura de máquina | Quien publica textos escritos con IA | No | En preparación |
 
-> **Your context is for judgment; subagents' context is for material.**
+Las que dicen "Sí" leen datos tuyos (marca, voz, cuentas, horarios). Esos datos no viven dentro de la skill: están en tu carpeta de trabajo, y cada skill trae un `*.example.json` con valores de ejemplo para empezar.
 
-The orchestrator (running on a frontier reasoning model) stays lean: it formulates architectural decisions, scopes tasks into self-contained 12-point engineering briefs, and fires fast execution subagents in parallel background waves. Subagents read the files, implement the changes, verify against acceptance commands, and report structured summaries back.
+### Cómo instalarlas
 
----
+Hay tres caminos. Empezá por el primero.
 
-## ES · Resumen y Problema
+1. **Pedírselo a Claude Code.** Abrí Claude Code y escribí: "Instalá la skill `social-ops` de https://github.com/cgandini/agentic-skills en mi carpeta de skills y decime si quedó". Así lo hago yo en el curso.
+2. **Bajar el ZIP.** En GitHub, botón verde "Code", "Download ZIP". Descomprimilo y copiá la carpeta de la skill a `~/.claude/skills/`.
+3. **Con git.** `git clone https://github.com/cgandini/agentic-skills.git` y copiá la carpeta de la skill a `~/.claude/skills/`.
 
-La mayoría de los equipos incorpora asistentes de IA para programar sin cambiar su modelo de orquestación. En sesiones largas, el modelo principal lee docenas de archivos, terminales y logs, saturando su ventana de contexto. El resultado es conocido: degradación del razonamiento, olvido de restricciones, alucinaciones y un costo de tokens disparado en cada turno.
+El paso a paso con más detalle está en [`docs/instalar.md`](docs/instalar.md). Lo que necesitás tener instalado en la compu (Node, Python, ffmpeg y otros) está en [`docs/requisitos.md`](docs/requisitos.md).
 
-**`delegate`** es una skill probada en producción que impone una regla de oro innegociable:
+### Antes de usarlas: qué cambiás vos
 
-> **Tu contexto es para el juicio; el de los subagentes es para el material.**
+Cada persona pone sus valores en tres lugares: los secretos en `~/.config/social-ops/postiz.env`, la configuración general en `config.json` dentro de tu carpeta de trabajo, y los datos de cada marca en `brands/<marca>/`. Todo está explicado en [`docs/configuracion.md`](docs/configuracion.md). Para crear tu primera marca de punta a punta, seguí [`docs/primera-marca.md`](docs/primera-marca.md).
 
-El modelo líder (nivel juicio) permanece liviano: diseña la arquitectura, redacta un Brief de 12 puntos y lanza subagentes de ejecución en paralelo. Los subagentes exploran el código, implementan la solución, ejecutan comandos de aceptación en worktrees aislados y devuelven un reporte estructurado.
+Las instrucciones de cada `SKILL.md` están en inglés. La documentación, los ejemplos y los mensajes de error están en castellano.
 
-> Podés explorar la guía interactiva completa en español con diagramas y tablas en **[imagineai.space/recursos/delegate/](https://imagineai.space/recursos/delegate/)**.
-
----
-
-## 3-Tier × 4-System Architecture / Arquitectura Multi-Plataforma
-
-The skill works seamlessly across **Claude Code**, **Antigravity**, **ChatGPT / Codex**, and **MiniMax Code**, with model mappings defined in a single configuration block:
-
-| Tier | Role & Responsibility | Claude Code | Antigravity | ChatGPT / Codex | MiniMax Code |
-|---|---|---|---|---|---|
-| **Tier 1 — Judgment (Lead)** | Architecture, brief authoring, edge-case discovery, verification, landing | `fable` (or `opus`) | `pro` | `gpt-6-astra` | `MiniMax-M3` |
-| **Tier 2 — Execution (Worker)** | File edits, running builds, single-phase implementation | `sonnet` | `flash` | `gpt-6.1-sol` | `MiniMax-M3.1-Flash` |
-| **Tier 3 — Consultation (Research)** | Large read queries, codebase search, broad documentation lookup | `haiku` | `flash_lite` | `gpt-6-mini` | `MiniMax-M3.1-Flash` |
+Los componentes de terceros y sus licencias están en [`THIRD_PARTY.md`](THIRD_PARTY.md). Los cambios por versión, en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
-## Key Mechanics / Mecánicas Principales
+## EN · What this is
 
-### 1. 12-Point Engineering Brief
-Every delegated task receives an explicit contract to prevent assumptions:
-- **Goal:** Single observable outcome.
-- **Context & Decisions:** Architectural choices already finalized.
-- **Scope & Out-of-Bounds:** Explicit boundaries of what to touch and what NOT to touch.
-- **Mirror:** Subagent reproduces the core requirements in its own words before touching code.
-- **Traps:** Known edge cases, pitfalls, or platform footguns.
-- **Acceptance Commands:** Exact shell commands that must pass.
-- **Invariants:** Business and technical rules that must remain true.
-- **Return Deliverable:** Exact expected output format.
+These are the skills I use to run social media for my brands with Claude Code. I built them for an online course on running social media with AI, and I made them generic: none of them ships with my brands, accounts or paths. You put your own data in your own workspace folder.
 
-### 2. The 2 Anti-Blindness Questions
-Every worker must answer two mandatory questions upon completion:
-1. **Adjacent findings:** *What did you discover outside your scope that the lead architect should know?*
-2. **Blast radius:** *What existing features, endpoints, or tests could be impacted by this change?*
+| Skill | What it does | Who it is for | Needs configuration | Status |
+|---|---|---|---|---|
+| [`delegate`](delegate/README.md) | Splits work between a deciding model and cheaper executing models | People running AI agents on long projects | No | Published |
+| [`plan-runner`](plan-runner/) | Runs a multi-phase development plan, each phase in its own isolated branch | People coding with agents who have a large plan | No | In preparation |
+| [`social-ops`](social-ops/) | Weekly social media workflow: measure, research, write, produce, review, schedule in Postiz, verify | People running one or more brands on social media | Yes | In preparation |
+| [`story-videos`](story-videos/) | Instagram stories built from real screen recordings (Mac only in this version) | People who show a product or service on screen | Yes | In preparation |
+| [`tanda`](tanda/) | Builds the day's outreach list and waits for your approval in the chat. By default you send the messages by hand | People who look for clients through direct messages | Yes | In preparation |
+| [`reunion-semanal`](reunion-semanal/) | The Monday meeting: review, proposals, critique, production, review and scheduling | People planning the week for their brands | Yes | In preparation |
+| [`texto-humano`](texto-humano/) | Removes machine-writing patterns from Spanish text | People who publish AI-assisted writing | No | In preparation |
 
-### 3. Writer Isolation via Git Worktrees
-Parallel subagents never write to the same branch. Each worker runs in an isolated worktree (`.worktrees/<plan>--<unit>`), keeping `main` pristine and avoiding concurrency collisions.
+### Install
 
-### 4. Risk-Based Audit Tiers
-- **Tier 0 (Fast Self-Check):** Low risk (docs, copy, comments).
-- **Tier 1 (Automated Acceptance):** Medium risk (isolated components, UI bugfixes).
-- **Tier 2 (Adversarial Review):** High risk (auth, migrations, financial logic, public API contracts) audited by an independent reviewer agent.
+Three ways, simplest first.
 
----
+1. **Ask Claude Code.** Open Claude Code and type: "Install the `social-ops` skill from https://github.com/cgandini/agentic-skills into my skills folder and tell me if it worked".
+2. **Download the ZIP.** On GitHub, green "Code" button, "Download ZIP". Unzip it and copy the skill folder to `~/.claude/skills/`.
+3. **With git.** `git clone https://github.com/cgandini/agentic-skills.git` and copy the skill folder to `~/.claude/skills/`.
 
-## Installation / Instalación
+The guides in `docs/` are in Spanish. Each `SKILL.md` has a table titled "Configuration" (what you change) that lists every value you set, and that table is the source of truth.
 
-### Claude Code
-```bash
-git clone https://github.com/cgandini/agentic-skills.git
-mkdir -p ~/.claude/skills/delegate
-cp -R agentic-skills/delegate/* ~/.claude/skills/delegate/
-```
-
-### Antigravity / Gemini CLI
-```bash
-git clone https://github.com/cgandini/agentic-skills.git
-mkdir -p ~/.gemini/config/skills/delegate
-cp -R agentic-skills/delegate/* ~/.gemini/config/skills/delegate/
-```
-
-### ChatGPT / Codex
-```bash
-git clone https://github.com/cgandini/agentic-skills.git
-mkdir -p ~/.codex/skills/delegate
-cp -R agentic-skills/delegate/* ~/.codex/skills/delegate/
-```
-
-### MiniMax Code
-```bash
-git clone https://github.com/cgandini/agentic-skills.git
-mkdir -p ~/.agents/skills/delegate
-cp -R agentic-skills/delegate/* ~/.agents/skills/delegate/
-```
-
-### Direct Raw Fetch
-You can also download the raw `SKILL.md` specification directly:
-```bash
-curl -sO https://imagineai.space/recursos/delegate/SKILL.md
-```
-
----
-
-## Repository Structure / Estructura del Repositorio
-
-```
-agentic-skills/
-├── LICENSE                    # MIT License
-├── README.md                  # This documentation
-└── delegate/
-    ├── SKILL.md               # Main skill specification & configuration block
-    └── references/            # Deep-dive operational guides
-        ├── audit.md           # Audit tier specifications & pass bars
-        ├── context.md         # Context budgeting & compaction guidelines
-        ├── dimensions.md      # The 6 evaluation dimensions
-        ├── landing.md         # Verified-landing protocols
-        ├── latency.md         # Parallel background execution patterns
-        ├── plans.md           # Plan state persistence on disk
-        ├── platforms.md       # Platform-specific tool mapping
-        ├── subagent.md        # Worker prompt template & contract
-        ├── verification.md    # Acceptance command criteria
-        └── worktrees.md       # Git worktree lifecycle management
-```
+Third-party components and licenses are in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 ---
 
 ## License
 
 Released under the [MIT License](./LICENSE).  
-Copyright (c) 2026 Carolina L. Gandini — [Imagine AI](https://imagineai.space).
+Copyright (c) 2026 Carolina L. Gandini, [Imagine AI](https://imagineai.space).

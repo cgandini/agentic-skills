@@ -1,0 +1,218 @@
+[
+  {
+    "id": "p1",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-03",
+    "metric": 1200,
+    "paid": false
+  },
+  {
+    "id": "p2",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-04",
+    "metric": 950,
+    "paid": false
+  },
+  {
+    "id": "p3",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-05",
+    "metric": 1100,
+    "paid": false
+  },
+  {
+    "id": "p4",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-06",
+    "metric": 1500,
+    "paid": false
+  },
+  {
+    "id": "p5",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-07",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p6",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-08",
+    "metric": 1300,
+    "paid": false
+  },
+  {
+    "id": "p7",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-09",
+    "metric": 900,
+    "paid": false
+  },
+  {
+    "id": "p8",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-10",
+    "metric": 1250,
+    "paid": false
+  },
+  {
+    "id": "p9",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-11",
+    "metric": 1050,
+    "paid": false
+  },
+  {
+    "id": "p10",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-12",
+    "metric": 1400,
+    "paid": false
+  },
+  {
+    "id": "p11",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-13",
+    "metric": 980,
+    "paid": false
+  },
+  {
+    "id": "p12",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-08-14",
+    "metric": 1150,
+    "paid": false
+  },
+  {
+    "id": "p13",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-09-20",
+    "metric": 5200,
+    "paid": false
+  },
+  {
+    "id": "p14",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-09-22",
+    "metric": 1180,
+    "paid": false
+  },
+  {
+    "id": "p15",
+    "account": "marca-ejemplo",
+    "format": "reel",
+    "date": "2026-09-24",
+    "metric": 20000,
+    "paid": true
+  },
+  {
+    "id": "p16",
+    "account": "marca-ejemplo",
+    "format": "carousel",
+    "date": "2026-09-01",
+    "metric": 400,
+    "paid": false
+  },
+  {
+    "id": "p17",
+    "account": "marca-ejemplo",
+    "format": "carousel",
+    "date": "2026-09-10",
+    "metric": 500,
+    "paid": false
+  },
+  {
+    "id": "p18",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-03",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p19",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-04",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p20",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-05",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p21",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-06",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p22",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-07",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p23",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-08",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p24",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-09",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p25",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-10",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p26",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-08-11",
+    "metric": 1000,
+    "paid": false
+  },
+  {
+    "id": "p27",
+    "account": "flat",
+    "format": "static",
+    "date": "2026-09-15",
+    "metric": 4000,
+    "paid": false
+  }
+]

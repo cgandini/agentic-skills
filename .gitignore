@@ -1,0 +1,8 @@
+__pycache__/
+*.bak*
+node_modules/
+postiz.env
+.env*
+.DS_Store
+story-videos/scripts/template/gsap.min.js
+documents/

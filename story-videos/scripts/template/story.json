@@ -1,0 +1,11 @@
+{
+  "brand": "__BRAND__",
+  "source": "__SOURCE__",
+  "texts": [
+    { "txt": "Gancho de 3 a 6 palabras.", "at": 0.3, "fin": 3.9, "size": 112 },
+    { "txt": "Una idea en una oración.", "at": 3.9, "fin": 14, "size": 84 },
+    { "txt": "Cierre.", "last": 3, "free": true, "size": 168 }
+  ],
+  "music": { "track": "__TRACK__", "start": 0 },
+  "poster_s": 2.5
+}
