@@ -214,8 +214,8 @@ test('M4 review.html shows only media that is really inside the piece folder', a
   const html = fs.readFileSync(path.join(world.weekDir, 'review.html'), 'utf8');
   assert.match(html, /<img src="pieces\/marca-ejemplo\/2026-W46-marca-ejemplo-01\/post\.png"/);
   assert.ok(!html.includes('link.png"') && !html.includes('outside.png"'), 'no link to the symlink or the escape');
-  assert.match(html, /media not shown: media must not be a symlink: link\.png/);
-  assert.match(html, /media not shown: media path must stay inside the piece folder/);
+  assert.match(html, /Archivo no mostrado: media must not be a symlink: link\.png/);
+  assert.match(html, /Archivo no mostrado: media path must stay inside the piece folder/);
 });
 
 // ---------------------------------------------------------------- M5

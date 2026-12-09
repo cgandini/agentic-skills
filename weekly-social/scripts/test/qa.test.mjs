@@ -408,7 +408,7 @@ test('story: the review sheet renders a story piece with a video player and no c
   const io = makeIo({ world, mock: null });
   assert.equal(await runMain((a, i) => contactSheet(a, i), [world.weekDir], io), 0, io.errText);
   const html = fs.readFileSync(path.join(world.weekDir, 'review.html'), 'utf8');
-  assert.match(html, /story on instagram/);
+  assert.match(html, /<p class="what">Historia · Instagram<\/p>/);
   assert.match(html, /<video src="[^"]*story\.mp4"/);
 });
 

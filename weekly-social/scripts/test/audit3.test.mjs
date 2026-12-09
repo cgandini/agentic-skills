@@ -119,7 +119,7 @@ test('D1 contact sheet shows the handle and integration id of every channel on t
   const io = makeIo({ world, mock: null });
   assert.equal(await runMain((a, i) => contactSheet(a, i), [world.weekDir], io), 0);
   const html = fs.readFileSync(path.join(world.weekDir, 'review.html'), 'utf8');
-  assert.match(html, /instagram<\/strong>: handle <code>@panaderia\.ejemplo<\/code>, integration id <code>int-ig-123<\/code>/);
+  assert.match(html, /Instagram<\/strong>: cuenta <code>@panaderia\.ejemplo<\/code> · id de Postiz <code>int-ig-123<\/code>/);
 });
 
 // ---------------------------------------------------------------- 2. forbidden terms

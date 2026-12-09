@@ -6,6 +6,10 @@ One version per repository, tagged in git. Each `SKILL.md` also carries its own 
 
 ## [Unreleased]
 
+### Changed / Cambiado
+- weekly-social: the review page (`review.html`) is ordered by publishing time, with an agenda per brand, a heading per day ("Monday 15", today, tomorrow) and cards titled with day and time in the owner's time zone. Status and QA in words, labels in the workspace language (`config.json`: `language`, `timezone`).
+- weekly-social: la página de revisión (`review.html`) va en orden de publicación, con una agenda por marca, un título por día ("Lunes 15", hoy, mañana) y tarjetas que dicen el día y la hora en la zona de la persona. Estado y control en palabras, etiquetas en el idioma del espacio de trabajo (`config.json`: `language`, `timezone`).
+
 ## [2.0.0] - 2026-12-09
 
 ### Agregado / Added
