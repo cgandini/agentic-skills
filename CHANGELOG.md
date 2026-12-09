@@ -6,6 +6,8 @@ One version per repository, tagged in git. Each `SKILL.md` also carries its own 
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-09
+
 ### Agregado / Added
 
 - Skills nuevas: `weekly-social`, `screen-stories`, `daily-outreach`, `weekly-meeting`, `human-text` y `plan-runner`.
