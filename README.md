@@ -11,13 +11,13 @@ Son las skills que uso para llevar las redes de mis marcas con Claude Code. Las 
 
 | Skill | Qué hace | Para quién | Necesita configuración | Estado |
 |---|---|---|---|---|
-| [`delegate`](delegate/README.md) | Reparte el trabajo entre un modelo que decide y modelos más baratos que ejecutan | Quien trabaja con agentes de IA en proyectos largos | No | Publicada |
-| [`plan-runner`](plan-runner/README.md) | Ejecuta un plan de desarrollo por fases, cada una en su rama aislada | Quien programa con agentes y tiene un plan grande | No | En preparación |
-| [`weekly-social`](weekly-social/README.md) | Flujo semanal de redes: medir, investigar, escribir, producir, revisar, programar en Postiz y verificar | Quien maneja una o varias marcas en redes | Sí | En preparación |
-| [`screen-stories`](screen-stories/README.md) | Historias de Instagram a partir de grabaciones de pantallas reales (solo Mac en esta versión) | Quien muestra un producto o servicio en pantalla | Sí | En preparación |
-| [`daily-outreach`](daily-outreach/README.md) | Arma la lista de mensajes del día y espera tu aprobación en el chat. Por defecto vos los enviás a mano | Quien busca clientes por mensajes directos | Sí | En preparación |
-| [`weekly-meeting`](weekly-meeting/README.md) | La reunión de los lunes: repaso, propuestas, crítica, producción, revisión y programación | Quien planifica la semana de sus marcas | Sí | En preparación |
-| [`human-text`](human-text/README.md) | Saca de un texto en castellano o en inglés las marcas de escritura de máquina | Quien publica textos escritos con IA | No | En preparación |
+| [`delegate`](delegate/README.md) | Reparte el trabajo entre un modelo que decide y modelos más baratos que ejecutan | Quien trabaja con agentes de IA en proyectos largos | No | Publicada (v2.0.0) |
+| [`plan-runner`](plan-runner/README.md) | Ejecuta un plan de desarrollo por fases, cada una en su rama aislada | Quien programa con agentes y tiene un plan grande | No | Publicada (v2.0.0) |
+| [`weekly-social`](weekly-social/README.md) | Flujo semanal de redes: medir, investigar, escribir, producir, revisar, programar en Postiz y verificar | Quien maneja una o varias marcas en redes | Sí | Publicada (v2.0.0) |
+| [`screen-stories`](screen-stories/README.md) | Historias de Instagram a partir de grabaciones de pantallas reales (solo Mac en esta versión) | Quien muestra un producto o servicio en pantalla | Sí | Publicada (v2.0.0) |
+| [`daily-outreach`](daily-outreach/README.md) | Arma la lista de mensajes del día y espera tu aprobación en el chat. Por defecto vos los enviás a mano | Quien busca clientes por mensajes directos | Sí | Publicada (v2.0.0) |
+| [`weekly-meeting`](weekly-meeting/README.md) | La reunión de los lunes: repaso, propuestas, crítica, producción, revisión y programación | Quien planifica la semana de sus marcas | Sí | Publicada (v2.0.0) |
+| [`human-text`](human-text/README.md) | Saca de un texto en castellano o en inglés las marcas de escritura de máquina | Quien publica textos escritos con IA | No | Publicada (v2.0.0) |
 
 Cada skill tiene su propio `README.md` en castellano y en inglés. Las que dicen "Sí" leen datos tuyos (marca, voz, cuentas, horarios). Esos datos no viven dentro de la skill: están en tu carpeta de trabajo, y cada skill trae un `*.example.json` con valores de ejemplo para empezar.
 
@@ -47,13 +47,13 @@ These are the skills I use to run social media for my brands with Claude Code. I
 
 | Skill | What it does | Who it is for | Needs configuration | Status |
 |---|---|---|---|---|
-| [`delegate`](delegate/README.md) | Splits work between a deciding model and cheaper executing models | People running AI agents on long projects | No | Published |
-| [`plan-runner`](plan-runner/README.md) | Runs a multi-phase development plan, each phase in its own isolated branch | People coding with agents who have a large plan | No | In preparation |
-| [`weekly-social`](weekly-social/README.md) | Weekly social media workflow: measure, research, write, produce, review, schedule in Postiz, verify | People running one or more brands on social media | Yes | In preparation |
-| [`screen-stories`](screen-stories/README.md) | Instagram stories built from real screen recordings (Mac only in this version) | People who show a product or service on screen | Yes | In preparation |
-| [`daily-outreach`](daily-outreach/README.md) | Builds the day's outreach list and waits for your approval in the chat. By default you send the messages by hand | People who look for clients through direct messages | Yes | In preparation |
-| [`weekly-meeting`](weekly-meeting/README.md) | The Monday meeting: review, proposals, critique, production, review and scheduling | People planning the week for their brands | Yes | In preparation |
-| [`human-text`](human-text/README.md) | Removes machine-writing patterns from Spanish or English text | People who publish AI-assisted writing | No | In preparation |
+| [`delegate`](delegate/README.md) | Splits work between a deciding model and cheaper executing models | People running AI agents on long projects | No | Published (v2.0.0) |
+| [`plan-runner`](plan-runner/README.md) | Runs a multi-phase development plan, each phase in its own isolated branch | People coding with agents who have a large plan | No | Published (v2.0.0) |
+| [`weekly-social`](weekly-social/README.md) | Weekly social media workflow: measure, research, write, produce, review, schedule in Postiz, verify | People running one or more brands on social media | Yes | Published (v2.0.0) |
+| [`screen-stories`](screen-stories/README.md) | Instagram stories built from real screen recordings (Mac only in this version) | People who show a product or service on screen | Yes | Published (v2.0.0) |
+| [`daily-outreach`](daily-outreach/README.md) | Builds the day's outreach list and waits for your approval in the chat. By default you send the messages by hand | People who look for clients through direct messages | Yes | Published (v2.0.0) |
+| [`weekly-meeting`](weekly-meeting/README.md) | The Monday meeting: review, proposals, critique, production, review and scheduling | People planning the week for their brands | Yes | Published (v2.0.0) |
+| [`human-text`](human-text/README.md) | Removes machine-writing patterns from Spanish or English text | People who publish AI-assisted writing | No | Published (v2.0.0) |
 
 ### Install
 
