@@ -1217,13 +1217,13 @@ def resolver_muebles(pl, T, av) -> list:
             continue
         if d.get("pieza") and d["pieza"] not in PIEZAS:
             av.error(donde, f"there is no piece \"{d['pieza']}\" in the library: use {', '.join(PIEZAS)}")
-        elif d.get("pieza"):
+            continue
+        if d.get("pieza"):
             falta = [a for a in ([PIEZAS[d["pieza"]]["modelo"]["archivo"]] if PIEZAS[d["pieza"]].get("modelo") else USA_MODELOS.get(d["pieza"], []))
                      if not os.path.exists(os.path.join(BIBLIOTECA, "modelos", a))]
             if falta:
                 av.aviso(donde, f"\"{d['pieza']}\" needs biblioteca/modelos/{', '.join(falta)}, which is not on this machine: "
                                 "it will be a plain block. Free pieces: scripts/fetch_library.py; BlenderKit ones: biblioteca/LICENSES.md")
-            continue
         med, c = list(d.get("medidas", PIEZAS[d["pieza"]]["medidas"] if d.get("pieza") else MUEBLES[tipo][0])), np.array(d["centro"], float)
         z = d.get("z", 0.0)
         frente = rumbo_a_vector(d.get("frente", 0.0))
