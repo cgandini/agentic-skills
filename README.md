@@ -7,7 +7,7 @@
 
 ## ES · Qué es esto
 
-Son las skills que uso para llevar las redes de mis marcas con Claude Code. Las armé para el curso de redes con IA y las dejé genéricas: ninguna trae mis marcas, mis cuentas ni mis rutas. Lo tuyo lo cargás vos en tu propia carpeta de trabajo.
+Son las skills que uso para llevar las redes de mis marcas con Claude Code. Las armé para el curso de redes con IA y las dejé genéricas: ninguna trae mis marcas, mis cuentas ni mis rutas. Lo tuyo lo cargás vos en tu propia carpeta de trabajo. Desde la v2.1.0 también están las dos que uso para arquitectura: láminas de planos y recorridos en 3D.
 
 | Skill | Qué hace | Para quién | Necesita configuración | Estado |
 |---|---|---|---|---|
@@ -18,6 +18,8 @@ Son las skills que uso para llevar las redes de mis marcas con Claude Code. Las 
 | [`daily-outreach`](daily-outreach/README.md) | Arma la lista de mensajes del día y espera tu aprobación en el chat. Por defecto vos los enviás a mano | Quien busca clientes por mensajes directos | Sí | Publicada (v2.0.0) |
 | [`weekly-meeting`](weekly-meeting/README.md) | La reunión de los lunes: repaso, propuestas, crítica, producción, revisión y programación | Quien planifica la semana de sus marcas | Sí | Publicada (v2.0.0) |
 | [`human-text`](human-text/README.md) | Saca de un texto en castellano o en inglés las marcas de escritura de máquina | Quien publica textos escritos con IA | No | Publicada (v2.0.0) |
+| [`floor-plans`](floor-plans/README.md) | Láminas de arquitectura (planta, techos, vistas, cortes) y archivos DXF y DWG, en blanco y negro, con el estilo de los legajos municipales de Argentina. Anteproyecto, no reemplaza a una profesional matriculada | Arquitectas, estudios, desarrolladores y constructoras | No | Nueva (v2.1.0) |
+| [`plan-to-walkthrough`](plan-to-walkthrough/README.md) | Del plano y unas fotos a un modelo 3D en Blender, imágenes con terminación de foto y un video recorrido, sin que se muevan las paredes. Anteproyecto | Quien muestra o vende un proyecto que todavía no existe | No (necesita Blender) | Nueva (v2.1.0) |
 
 Cada skill tiene su propio `README.md` en castellano y en inglés. Las que dicen "Sí" leen datos tuyos (marca, voz, cuentas, horarios). Esos datos no viven dentro de la skill: están en tu carpeta de trabajo, y cada skill trae un `*.example.json` con valores de ejemplo para empezar.
 
@@ -43,7 +45,7 @@ Los componentes de terceros y sus licencias están en [`THIRD_PARTY.md`](THIRD_P
 
 ## EN · What this is
 
-These are the skills I use to run social media for my brands with Claude Code. I built them for an online course on running social media with AI, and I made them generic: none of them ships with my brands, accounts or paths. You put your own data in your own workspace folder.
+These are the skills I use to run social media for my brands with Claude Code. I built them for an online course on running social media with AI, and I made them generic: none of them ships with my brands, accounts or paths. You put your own data in your own workspace folder. Since v2.1.0 the two I use for architecture are here too: plan sheets and 3D walkthroughs.
 
 | Skill | What it does | Who it is for | Needs configuration | Status |
 |---|---|---|---|---|
@@ -54,6 +56,8 @@ These are the skills I use to run social media for my brands with Claude Code. I
 | [`daily-outreach`](daily-outreach/README.md) | Builds the day's outreach list and waits for your approval in the chat. By default you send the messages by hand | People who look for clients through direct messages | Yes | Published (v2.0.0) |
 | [`weekly-meeting`](weekly-meeting/README.md) | The Monday meeting: review, proposals, critique, production, review and scheduling | People planning the week for their brands | Yes | Published (v2.0.0) |
 | [`human-text`](human-text/README.md) | Removes machine-writing patterns from Spanish or English text | People who publish AI-assisted writing | No | Published (v2.0.0) |
+| [`floor-plans`](floor-plans/README.md) | Architectural sheets (plan, roof plan, elevations, sections) and DXF and DWG files, in black and white, in the style of Argentine municipal sets. Preliminary design; it does not replace a licensed architect | Architects, studios, developers and builders | No | New (v2.1.0) |
+| [`plan-to-walkthrough`](plan-to-walkthrough/README.md) | From a floor plan and a few photos to a 3D model in Blender, photographic stills and a walkthrough video, without the walls moving. Preliminary design | People who show or sell a project that does not exist yet | No (needs Blender) | New (v2.1.0) |
 
 ### Install
 

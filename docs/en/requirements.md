@@ -7,13 +7,19 @@ On a Mac it helps to have Homebrew first, a program installer. Instructions are 
 | Program | What for | Who uses it | How to install on a Mac |
 |---|---|---|---|
 | Node.js 20 or newer | Runs the `weekly-social` scripts (including `doctor.mjs`) and the publishing check | `weekly-social`, `screen-stories`, `daily-outreach`, `weekly-meeting` | `brew install node` |
-| Python 3 | Builds the `screen-stories` videos | `screen-stories` | `brew install python` |
-| ffmpeg | Processes video and audio | `weekly-social` (reels), `screen-stories` | `brew install ffmpeg` |
-| Pillow (Python) | Builds the control sheet of each story (`sheet.py`) | `screen-stories` | `pip3 install pillow` |
-| poppler (`pdfinfo`, `pdftoppm`) | Checks the PDF carousels for LinkedIn | `weekly-social` (PDF) | `brew install poppler` |
+| Python 3 | Builds the `screen-stories` videos, the `floor-plans` sheets and the `plan-to-walkthrough` checks | `screen-stories`, `floor-plans`, `plan-to-walkthrough` | `brew install python` |
+| ffmpeg | Processes video and audio | `weekly-social` (reels), `screen-stories`, `plan-to-walkthrough` | `brew install ffmpeg` |
+| Pillow (Python) | Builds the control sheet of each story (`sheet.py`) and the control pictures of the 3D model | `screen-stories`, `plan-to-walkthrough` | `pip3 install pillow` |
+| numpy (Python) | The checks of the 3D model | `plan-to-walkthrough` | `pip3 install numpy` |
+| poppler (`pdfinfo`, `pdftoppm`) | Checks the PDF carousels for LinkedIn and turns the sheets into PNG | `weekly-social` (PDF), `floor-plans` | `brew install poppler` |
 | jq | Reads JSON files from the Terminal in some production steps | `weekly-social` | `brew install jq` |
 | Playwright | Takes screenshots and records screens with a windowless browser | `weekly-social`, `screen-stories` | `npm install -g playwright`, then `npx playwright install chromium` |
 | Postiz | Schedules and publishes to your social accounts | `weekly-social`, `weekly-meeting` | Account at https://postiz.com or your own install; see below |
+| Google Chrome | Prints the sheets to PDF, windowless | `floor-plans` | https://www.google.com/chrome |
+| Blender 5 | 3D model, stills and renders | `plan-to-walkthrough` | https://www.blender.org or `brew install --cask blender` |
+| ezdxf (Python), optional | DXF files | `floor-plans`, `plan-to-walkthrough` | `python3 -m venv ~/.venvs/cad && ~/.venvs/cad/bin/pip install ezdxf` |
+| LibreDWG, optional | DXF to DWG | `floor-plans` | `brew install libredwg` |
+| PyMuPDF (Python), optional | Changes a plan that comes as a vector PDF | `floor-plans` | `pip3 install pymupdf` |
 
 `delegate`, `plan-runner` and `human-text` need no extra program. `plan-runner` uses `delegate`, so install both together.
 

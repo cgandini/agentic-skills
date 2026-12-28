@@ -17,6 +17,10 @@ Esta tabla junta lo que se adaptó, lo que se usa sin copiar y lo que no se dist
 | Postiz | Su autor | AGPL-3.0 | Servicio externo. No se copió código de Postiz: los scripts solo llaman a su API |
 | Node.js, Python 3, ffmpeg, Playwright | Sus respectivos proyectos | Cada una la suya | No se redistribuyen. Se instalan aparte (ver `docs/es/requirements.md`) |
 | Tipografías | Cada fuente tiene su autor | Cada una la suya | Ninguna va dentro de las skills. `stories.json` apunta a archivos que pone cada persona; revisá la licencia de cada fuente |
+| Texturas, cielos y modelos de Poly Haven | Sus autores, vía polyhaven.com | CC0 1.0 | NO están en el repositorio. `plan-to-walkthrough/scripts/fetch_library.py` los baja a tu máquina; la lista está en `plan-to-walkthrough/biblioteca/sources.json`. `biblioteca/texturas/piedra_laja/` sí viene: es un derivado propio de `stone_wall` (CC0) |
+| Texturas de ambientCG | Sus autores, vía ambientcg.com | CC0 1.0 | NO están en el repositorio. Las baja el mismo `fetch_library.py` |
+| Modelos de BlenderKit | Cada autor (lista en `plan-to-walkthrough/biblioteca/LICENSES.md`) | "Royalty free" de BlenderKit, y dos CC0 de más de 10 MB | NO están en el repositorio ni se pueden redistribuir. Cada persona los baja con su cuenta gratis de BlenderKit; sin ellos, la pieza sale como un bloque liso |
+| Blender, ezdxf, LibreDWG, PyMuPDF, poppler, Google Chrome | Sus respectivos proyectos | Cada una la suya | No se redistribuyen. Se instalan aparte (ver los README de `floor-plans` y `plan-to-walkthrough`) |
 
 La licencia de este repositorio es MIT (`LICENSE`). Lo que figura acá con otra licencia mantiene la suya.
 
@@ -37,5 +41,9 @@ This table lists what was adapted, what is used without copying, and what is del
 | Postiz | Its author | AGPL-3.0 | External service. No Postiz code was copied: the scripts only call its API |
 | Node.js, Python 3, ffmpeg, Playwright | Their respective projects | Each its own | Not redistributed. Installed separately (see `docs/en/requirements.md`) |
 | Fonts | Each font has its own author | Each its own | None ships inside the skills. `stories.json` points to files each person provides; check each font's license |
+| Poly Haven textures, skies and models | Their authors, via polyhaven.com | CC0 1.0 | NOT in the repository. `plan-to-walkthrough/scripts/fetch_library.py` downloads them to your machine; the list is in `plan-to-walkthrough/biblioteca/sources.json`. `biblioteca/texturas/piedra_laja/` does ship: it is our own derivative of `stone_wall` (CC0) |
+| ambientCG textures | Their authors, via ambientcg.com | CC0 1.0 | NOT in the repository. The same `fetch_library.py` downloads them |
+| BlenderKit models | Each author (list in `plan-to-walkthrough/biblioteca/LICENSES.md`) | BlenderKit "royalty free", and two CC0 ones larger than 10 MB | NOT in the repository and not redistributable. Each person downloads them with a free BlenderKit account; without them, the piece is drawn as a plain block |
+| Blender, ezdxf, LibreDWG, PyMuPDF, poppler, Google Chrome | Their respective projects | Each its own | Not redistributed. Installed separately (see the `floor-plans` and `plan-to-walkthrough` READMEs) |
 
 This repository is licensed under MIT (`LICENSE`). Anything listed here under another license keeps its own.

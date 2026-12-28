@@ -6,6 +6,20 @@ One version per repository, tagged in git. Each `SKILL.md` also carries its own 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-28
+
+### Agregado / Added
+- `floor-plans`: láminas de arquitectura en blanco y negro (planta, planta de techos, vistas y cortes) y archivos DXF y DWG, con el estilo de los legajos municipales de Argentina. Trae una casa inventada de ejemplo (`example/planta.json`) que se dibuja sin nada más que Python, la plantilla CAD y lo que pide un legajo municipal (`references/conventions.md`). Anteproyecto: no reemplaza a una profesional matriculada.
+  `floor-plans`: black-and-white architectural sheets (plan, roof plan, elevations and sections) and DXF and DWG files, in the style of Argentine municipal sets. Ships an invented example house (`example/planta.json`) that draws with nothing but Python, the CAD template and what a municipal set requires (`references/conventions.md`). Preliminary design: it does not replace a licensed architect.
+- `plan-to-walkthrough`: del plano y unas fotos a un modelo 3D en Blender, imágenes con terminación de foto y un video recorrido de una sola toma, con controles automáticos de geometría, luz y paisaje. Trae la misma casa inventada de ejemplo y el catálogo de 71 piezas y 69 materiales.
+  `plan-to-walkthrough`: from a floor plan and a few photos to a 3D model in Blender, photographic stills and a single-take walkthrough video, with automatic checks of geometry, light and landscape. Ships the same invented example house and the catalogue of 71 pieces and 69 materials.
+- `plan-to-walkthrough/scripts/fetch_library.py`: baja las texturas, cielos y modelos CC0 de Poly Haven y ambientCG que la biblioteca usa (unos 650 MB), en vez de guardarlos en el repositorio.
+  `plan-to-walkthrough/scripts/fetch_library.py`: downloads the CC0 textures, skies and models from Poly Haven and ambientCG the library uses (about 650 MB), instead of storing them in the repository.
+
+### No incluido / Not included
+- Los modelos de BlenderKit de la biblioteca no se redistribuyen (licencia "royalty free", o más de 10 MB). `plan-to-walkthrough/biblioteca/LICENSES.md` dice cómo bajarlos; sin ellos, esas piezas salen como un bloque liso y `modelo.py` avisa.
+  The library's BlenderKit models are not redistributed ("royalty free" license, or larger than 10 MB). `plan-to-walkthrough/biblioteca/LICENSES.md` says how to get them; without them those pieces are drawn as a plain block and `modelo.py` warns.
+
 ### Changed / Cambiado
 - weekly-social: the review page (`review.html`) is ordered by publishing time, with an agenda per brand, a heading per day ("Monday 15", today, tomorrow) and cards titled with day and time in the owner's time zone. Status and QA in words, labels in the workspace language (`config.json`: `language`, `timezone`).
 - weekly-social: la página de revisión (`review.html`) va en orden de publicación, con una agenda por marca, un título por día ("Lunes 15", hoy, mañana) y tarjetas que dicen el día y la hora en la zona de la persona. Estado y control en palabras, etiquetas en el idioma del espacio de trabajo (`config.json`: `language`, `timezone`).

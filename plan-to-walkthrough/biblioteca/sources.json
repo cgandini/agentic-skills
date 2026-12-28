@@ -1,0 +1,48 @@
+{
+ "_about": "Third-party pieces of the library that are not in the repository. scripts/fetch_library.py downloads the free CC0 ones (Poly Haven, ambientCG) to the paths below. The BlenderKit ones cannot be redistributed: get them yourself (see LICENSES.md).",
+ "polyhaven_textures": {
+  "_res": "2k",
+  "_maps": ["Diffuse", "Rough", "nor_gl"],
+  "items": ["oak_veneer_01", "oak_wood_planks", "rough_linen", "smooth_concrete_floor", "stone_wall", "wood_planks",
+            "american_walnut_veneer", "white_oak_veneer", "terrazzo_tiles", "clay_plaster", "white_plaster_02", "fabric_pattern_05",
+            "hessian_230", "rustic_stone_wall", "rock_wall_04", "rust_coarse_01", "bicolour_gravel", "gravelly_sand", "rocky_trail",
+            "red_laterite_soil_stones", "brown_mud_rocks_01"]
+ },
+ "polyhaven_hdris": {
+  "_res": "4k",
+  "items": ["kiara_6_afternoon", "kiara_7_late-afternoon"]
+ },
+ "ambientcg_textures": {
+  "_res": "2K-JPG",
+  "_maps": ["Color", "Roughness", "NormalGL"],
+  "items": ["Travertine005", "Travertine009", "Wicker001", "Wicker010A", "Wicker013"]
+ },
+ "polyhaven_models": {
+  "_about": "id: [resolution, format]. The format must match the \"archivo\" of the piece in catalogo.json",
+  "items": {
+   "antique_ceramic_vase_01": ["2k", "blend"], "bark_debris_01": ["2k", "blend"], "boulder_01": ["2k", "blend"],
+   "carved_wooden_plate": ["1k", "gltf"], "ceramic_vase_02": ["1k", "gltf"], "didelta_spinosa": ["1k", "gltf"],
+   "grass_medium_01": ["2k", "blend"], "island_tree_01": ["2k", "gltf"], "lemon": ["1k", "gltf"],
+   "namaqualand_boulder_02": ["1k", "gltf"], "namaqualand_boulder_04": ["1k", "gltf"], "namaqualand_boulder_05": ["1k", "gltf"],
+   "namaqualand_rocks_01": ["2k", "blend"], "namaqualand_stones_01": ["1k", "gltf"], "othonna_cerarioides": ["2k", "blend"],
+   "searsia_burchellii": ["1k", "gltf"], "searsia_lucida": ["2k", "gltf"], "wild_rooibos_bush": ["1k", "gltf"],
+   "wooden_stool_02": ["2k", "blend"]
+  }
+ },
+ "manual": {
+  "_about": "Not downloaded by the script. Save each one as biblioteca/modelos/<name>.blend. Without it, the piece is drawn as a plain block and the model warns you.",
+  "items": {
+   "aparador_y_canasto": "A sideboard with a basket, assembled from two Poly Haven CC0 models: modern_wooden_cabinet and wicker_basket_02. Put both in one .blend",
+   "cane_oak_bar_stool": "BlenderKit, CC0 (free account needed)",
+   "tauari_bar_stool": "BlenderKit, CC0 (free account needed)",
+   "ch24_wishbone_chair": "BlenderKit, royalty free", "wall_hung_toilet": "BlenderKit, royalty free", "wall_hung_bidet": "BlenderKit, royalty free",
+   "black_shower_system": "BlenderKit, royalty free", "axor_wall_faucet": "BlenderKit, royalty free", "minimalist_bathroom_vanity": "BlenderKit, royalty free",
+   "bed_slipson": "BlenderKit, royalty free", "bed_ultima_throw": "BlenderKit, royalty free", "kloe_rattan_pendant": "BlenderKit, royalty free",
+   "sepherina_rattan_pendant": "BlenderKit, royalty free", "dome_pendant_light": "BlenderKit, royalty free", "modern_wooden_lounge_chair": "BlenderKit, royalty free",
+   "minimalist_oak_coffee_table": "BlenderKit, royalty free", "delta_trinsic_kitchen_faucet": "BlenderKit, royalty free", "ceramic_vases_set": "BlenderKit, royalty free",
+   "pillow_plush": "BlenderKit, royalty free", "pillow_linen_rustic": "BlenderKit, royalty free", "agave_sisalana_maxtree": "BlenderKit, royalty free",
+   "montra_olive_tree": "BlenderKit, royalty free", "pampas_grass": "BlenderKit, royalty free", "dry_grass": "BlenderKit, royalty free",
+   "grass_dead_dry_thin": "BlenderKit, royalty free"
+  }
+ }
+}

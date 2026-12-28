@@ -1,0 +1,35 @@
+{
+ "proyecto": "Casa de ejemplo: claro y cálido",
+ "estilo": "claro, cálido, pocas cosas", "hora": "tarde, sol de costado",
+ "luz_en": "soft late afternoon sunlight, warm and low contrast, true contact shadows",
+ "edificio_en": "small single-storey house",
+ "referencias": [], "evitar": [], "inventar": "objetos chicos de cocina; nada de cuadros ni plantas",
+ "paisaje": {"es": "campo llano con pasto y cielo despejado", "en": "a flat green field up to a low horizon with a distant line of trees, under a clear pale blue sky", "fijo": false},
+ "materiales": {
+  "revoque":        {"nombre": "Revoque blanco cálido", "color": "#E9E4DA", "en": "smooth matte plaster in warm white, without cracks or stains"},
+  "ladrillo":       {"nombre": "Ladrillo visto", "color": "#B5795A", "rugosidad": 0.9, "en": "exposed terracotta brick with thin light joints", "piezas": "brick"},
+  "roble de piso":  {"nombre": "Piso de roble", "color": "#B9946B", "rugosidad": 0.45, "en": "wide natural oak boards, matte", "piezas": "floor board", "modelo": ["madera de piso"]},
+  "roble":          {"nombre": "Roble natural", "color": "#CDAE86", "en": "natural light oak, fine straight grain, matte", "modelo": ["madera clara", "madera"]},
+  "frentes":        {"nombre": "Frentes laqueados", "color": "#DAD3C6", "en": "flat fronts lacquered in warm off-white, matte, thin shadow gaps", "modelo": ["frente de mueble"]},
+  "piedra gris":    {"nombre": "Mesada de piedra gris", "color": "#8F8A82", "rugosidad": 0.4, "en": "honed warm grey stone, fine even grain", "modelo": ["piedra"]},
+  "lino":           {"nombre": "Lino crudo", "color": "#CFC8BA", "rugosidad": 0.95, "en": "thick natural linen, visible weave", "modelo": ["tela"]},
+  "ceramica":       {"nombre": "Cerámica gris clara", "color": "#D9DAD6", "rugosidad": 0.3, "en": "large light grey ceramic tiles, satin", "piezas": "tile"},
+  "deck":           {"nombre": "Deck de madera", "color": "#9C7A57", "rugosidad": 0.8, "en": "weathered hardwood deck boards", "piezas": "deck board"}
+ },
+ "ambientes": {
+  "Estar y cocina": {
+   "materiales": {"Muros | Walls": "revoque", "Piso | Floor": "roble de piso", "Cielorraso | Ceiling": "roble", "Frentes | Cabinet fronts": "frentes", "Mesadas | Countertops": "piedra gris", "Sofá | Sofa": "lino"},
+   "piezas": ["mesada con bacha y anafe", "isla", "heladera", "lámpara sobre la isla", "sofá", "mesa con dos sillas"],
+   "piezas_en": ["the window over the counter with its two panes and dark frame", "the counter with one sink, one tap and one cooktop", "the island", "the tall fridge", "ONE drum pendant lamp over the island"],
+   "no_hay_en": ["wall cabinets", "extractor hood", "second lamp", "beams"]
+  },
+  "Dormitorio": {
+   "materiales": {"Muros | Walls": "revoque", "Piso | Floor": "roble de piso", "Respaldo y mesas de luz | Headboard and night tables": "roble", "Placard | Wardrobe": "frentes", "Cubrecama | Bed cover": "lino"},
+   "piezas": ["cama de 1,60", "dos mesas de luz", "placard"],
+   "piezas_en": ["the double bed with two pillows and its low headboard", "the night tables", "the wardrobe", "the window with two panes and dark frame"],
+   "no_hay_en": ["pictures", "lamps", "curtains"]
+  },
+  "Baño": {"materiales": {"Paredes y piso | Walls and floor": "ceramica"}, "piezas": ["ducha con mampara", "inodoro", "vanitory"], "piezas_en": ["the shower with its clear glass panel", "the toilet", "the vanity"]},
+  "Galería": {"afuera": true, "materiales": {"Muro de la casa | House wall": "ladrillo", "Piso | Floor": "deck", "Postes y techo | Posts and ceiling": "roble", "Sillones | Armchairs": "lino"}, "piezas": ["dos sillones"], "piezas_en": ["the sliding glass door, open on its right side", "four square wooden posts", "two armchairs"]}
+ }
+}

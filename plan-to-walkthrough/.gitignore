@@ -1,0 +1,10 @@
+# Third-party pieces of the library are downloaded, never committed (biblioteca/LICENSES.md)
+biblioteca/modelos/
+biblioteca/texturas/*
+!biblioteca/texturas/calado.png
+!biblioteca/texturas/piedra_laja/
+*.part
+# What the programs write when run inside the example
+example/modelo.blend
+example/modelo.blend1
+example/control-fachadas.jpg

@@ -1,0 +1,15 @@
+{
+ "modelo": "modelo.blend",
+ "luz": {"ventana": 8, "cielorraso": 1.6, "blanco": 5900},
+ "tomas": {
+  "Estar y cocina": {"ojo": [6.78, 0.35, 1.45], "mira": [1.02, 4.3, 1.15], "lente": 19, "expo": 0.4, "aspecto": 0.5625},
+  "Baño": {"ojo": [5.55, 3.02, 1.45], "mira": [6.95, 4.7, 1.15], "lente": 17, "expo": 0.9, "aspecto": 1.2},
+  "Dormitorio": {"ojo": [9.85, 4.03, 1.45], "mira": [7.6, 0.6, 1.15], "lente": 19, "expo": 0.4, "aspecto": 0.5625},
+  "fuera sur": {"ojo": [8.37, -8.19, 1.4], "mira": [5.46, 2.5, 1.7], "lente": 26, "expo": -0.8, "aspecto": 0.5625},
+  "fuera norte": {"ojo": [2.55, 13.19, 1.4], "mira": [5.46, 2.5, 1.7], "lente": 26, "expo": 0.3, "aspecto": 0.5625},
+  "fuera este": {"ojo": [19.1, 4.38, 1.4], "mira": [5.46, 2.5, 1.7], "lente": 26, "expo": 0.3, "aspecto": 0.5625},
+  "fuera oeste": {"ojo": [-8.19, 0.62, 1.4], "mira": [5.46, 2.5, 1.7], "lente": 26, "expo": -0.8, "aspecto": 0.5625},
+  "planta": {},
+  "axonometria": {"ojo": [-4.37, -9.51, 13.1], "mira": [5.46, 2.5, 0], "lente": 32, "expo": -0.6, "aspecto": 0.5625}
+ }
+}

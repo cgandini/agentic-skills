@@ -7,13 +7,19 @@ En Mac conviene tener primero Homebrew, un instalador de programas. Las instrucc
 | Programa | Para qué | Quién lo usa | Cómo instalarlo en Mac |
 |---|---|---|---|
 | Node.js 20 o más nuevo | Corre los scripts de `weekly-social` (incluido `doctor.mjs`) y el control de publicación | `weekly-social`, `screen-stories`, `daily-outreach`, `weekly-meeting` | `brew install node` |
-| Python 3 | Arma los videos de `screen-stories` | `screen-stories` | `brew install python` |
-| ffmpeg | Procesa video y audio | `weekly-social` (reels), `screen-stories` | `brew install ffmpeg` |
-| Pillow (Python) | Arma la hoja de control de cada historia (`sheet.py`) | `screen-stories` | `pip3 install pillow` |
-| poppler (`pdfinfo`, `pdftoppm`) | Revisa los carruseles en PDF para LinkedIn | `weekly-social` (PDF) | `brew install poppler` |
+| Python 3 | Arma los videos de `screen-stories`, las láminas de `floor-plans` y los controles de `plan-to-walkthrough` | `screen-stories`, `floor-plans`, `plan-to-walkthrough` | `brew install python` |
+| ffmpeg | Procesa video y audio | `weekly-social` (reels), `screen-stories`, `plan-to-walkthrough` | `brew install ffmpeg` |
+| Pillow (Python) | Arma la hoja de control de cada historia (`sheet.py`) y las imágenes de control del modelo 3D | `screen-stories`, `plan-to-walkthrough` | `pip3 install pillow` |
+| numpy (Python) | Los controles del modelo 3D | `plan-to-walkthrough` | `pip3 install numpy` |
+| poppler (`pdfinfo`, `pdftoppm`) | Revisa los carruseles en PDF para LinkedIn y pasa las láminas a PNG | `weekly-social` (PDF), `floor-plans` | `brew install poppler` |
 | jq | Lee archivos JSON desde la Terminal en algunos pasos de producción | `weekly-social` | `brew install jq` |
 | Playwright | Saca capturas y graba pantallas con un navegador sin ventana | `weekly-social`, `screen-stories` | `npm install -g playwright` y después `npx playwright install chromium` |
 | Postiz | Programa y publica en tus redes | `weekly-social`, `weekly-meeting` | Cuenta en https://postiz.com o instalación propia; ver abajo |
+| Google Chrome | Imprime las láminas a PDF, sin ventana | `floor-plans` | https://www.google.com/chrome |
+| Blender 5 | Modelo 3D, imágenes y renders | `plan-to-walkthrough` | https://www.blender.org o `brew install --cask blender` |
+| ezdxf (Python), opcional | Archivos DXF | `floor-plans`, `plan-to-walkthrough` | `python3 -m venv ~/.venvs/cad && ~/.venvs/cad/bin/pip install ezdxf` |
+| LibreDWG, opcional | Pasa de DXF a DWG | `floor-plans` | `brew install libredwg` |
+| PyMuPDF (Python), opcional | Cambia un plano que llega como PDF vectorial | `floor-plans` | `pip3 install pymupdf` |
 
 `delegate`, `plan-runner` y `human-text` no necesitan ningún programa aparte. `plan-runner` usa `delegate`, así que instalá las dos juntas.
 

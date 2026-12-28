@@ -1,0 +1,939 @@
+{
+ "sofa": {
+  "tipo": "sofa",
+  "medidas": [
+   2.0,
+   0.9,
+   0.75
+  ],
+  "que": "Sofá bajo de lino, almohadones reclinados",
+  "op": "cuerpos: 2 o 3; cojines: lista de telas, [] sin cojines"
+ },
+ "butaca": {
+  "tipo": "sillon",
+  "medidas": [
+   0.74,
+   0.72,
+   0.74
+  ],
+  "que": "Butaca envolvente, patas de roble",
+  "op": "patas: material"
+ },
+ "silla tapizada": {
+  "tipo": "silla",
+  "medidas": [
+   0.48,
+   0.48,
+   0.78
+  ],
+  "que": "Silla envolvente tapizada, patas finas",
+  "op": "patas: material"
+ },
+ "silla wishbone": {
+  "tipo": "silla",
+  "medidas": [
+   0.55,
+   0.51,
+   0.76
+  ],
+  "que": "Silla de roble con asiento de cuerda (tipo CH24)"
+ },
+ "banqueta": {
+  "tipo": "silla",
+  "medidas": [
+   0.47,
+   0.46,
+   0.9
+  ],
+  "que": "Banqueta de barra tapizada, aro negro",
+  "op": "asiento: alto del asiento (0.66)"
+ },
+ "mesa de comedor": {
+  "tipo": "mesa",
+  "medidas": [
+   1.8,
+   0.95,
+   0.75
+  ],
+  "que": "Tapa de roble, patas negras en cruz"
+ },
+ "mesa baja": {
+  "tipo": "caja",
+  "medidas": [
+   1.1,
+   1.1,
+   0.3
+  ],
+  "que": "Mesa baja de roble con base retirada"
+ },
+ "mesa redonda": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.46,
+   0.46,
+   0.5
+  ],
+  "que": "Mesita negra de un pie"
+ },
+ "mueble tv": {
+  "tipo": "placard",
+  "medidas": [
+   2.5,
+   0.35,
+   0.36
+  ],
+  "que": "Mueble bajo flotante (poner \"z\": 0.24)"
+ },
+ "mesa de luz": {
+  "tipo": "mesa de luz",
+  "medidas": [
+   0.44,
+   0.42,
+   0.48
+  ],
+  "que": "Mesa de luz flotante de roble"
+ },
+ "escritorio": {
+  "tipo": "escritorio",
+  "medidas": [
+   1.4,
+   0.55,
+   0.74
+  ],
+  "que": "Tapa de roble, patas negras finas"
+ },
+ "laptop": {
+  "tipo": "caja",
+  "medidas": [
+   0.32,
+   0.24,
+   0.23
+  ],
+  "que": "Laptop abierta; \"z\" = alto del escritorio, \"frente\" hacia quien la usa"
+ },
+ "cama": {
+  "tipo": "cama",
+  "medidas": [
+   1.6,
+   2.05,
+   1.02
+  ],
+  "que": "Cama de roble con sábana, acolchado y almohadas de lino. Desde 1,30 de ancho lleva cuatro almohadas",
+  "op": "acolchado, acento: telas"
+ },
+ "alacena": {
+  "tipo": "placard",
+  "medidas": [
+   2.4,
+   0.35,
+   0.9
+  ],
+  "que": "Una sola línea de alacenas sin tiradores (poner \"z\": 1.5)",
+  "op": "campana: dónde está el anafe, en metros desde el centro (campana fina integrada); frente: material"
+ },
+ "barra": {
+  "tipo": "isla",
+  "medidas": [
+   2.7,
+   0.9,
+   0.9
+  ],
+  "que": "Barra de piedra con vuelo para banquetas y listones de roble",
+  "op": "punta: derecha o izquierda; vuelo: metros"
+ },
+ "heladera": {
+  "tipo": "placard",
+  "medidas": [
+   0.92,
+   0.7,
+   2.4
+  ],
+  "que": "Heladera de acero de dos puertas en columna de roble",
+  "op": "frente: material de la columna (roble; con cocina de un solo color, el mismo de las alacenas)"
+ },
+ "lavarropas": {
+  "tipo": "caja",
+  "medidas": [
+   0.6,
+   0.6,
+   0.85
+  ],
+  "que": "Lavarropas de carga frontal, para abajo de la mesada del lavadero"
+ },
+ "placard liso": {
+  "tipo": "placard",
+  "medidas": [
+   1.8,
+   0.6,
+   2.4
+  ],
+  "que": "Puertas lisas sin tiradores: placard o despensa",
+  "op": "puertas: cuántas; frente: material"
+ },
+ "lampara cono": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.3,
+   0.3,
+   0.3
+  ],
+  "que": "Colgante negro de barra (poner \"con_techo\": true)"
+ },
+ "lampara cesto": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.8,
+   0.8,
+   0.4
+  ],
+  "que": "Colgante grande de fibra tejida (poner \"con_techo\": true)"
+ },
+ "inodoro suspendido": {
+  "tipo": "inodoro",
+  "medidas": [
+   0.36,
+   0.56,
+   0.45
+  ],
+  "que": "Inodoro suspendido, tanque embutido en un murete"
+ },
+ "bidet suspendido": {
+  "tipo": "bidet",
+  "medidas": [
+   0.36,
+   0.56,
+   0.46
+  ],
+  "que": "Bidet suspendido, grifería negra"
+ },
+ "pulsador": {
+  "tipo": "caja",
+  "medidas": [
+   0.2,
+   0.012,
+   0.1
+  ],
+  "que": "Tecla negra de descarga, en el murete (\"z\": 0.92)"
+ },
+ "bacha": {
+  "tipo": "vanitory",
+  "medidas": [
+   1.06,
+   0.5,
+   0.85
+  ],
+  "que": "Mueble flotante de roble, bacha de piedra, grifería de pared y espejo redondo",
+  "op": "espejo, objetos: true o false"
+ },
+ "ducha": {
+  "tipo": "caja",
+  "medidas": [
+   0.3,
+   0.45,
+   2.2
+  ],
+  "que": "Columna de ducha negra con flor grande. El vidrio y el desagüe van aparte"
+ },
+ "vestidor abierto": {
+  "tipo": "placard",
+  "medidas": [
+   2.9,
+   0.6,
+   2.4
+  ],
+  "que": "Vestidor sin puertas, con ropa, zapatos y luz en los estantes",
+  "op": "modulos: lista de largo, corto, estantes, zapatos, carteras"
+ },
+ "reposera": {
+  "tipo": "caja",
+  "medidas": [
+   0.7,
+   2.0,
+   0.85
+  ],
+  "que": "Reposera de roble con colchoneta"
+ },
+ "helecho": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.1,
+   1.1,
+   0.7
+  ],
+  "que": "Helecho"
+ },
+ "hoja grande": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.0,
+   1.0,
+   0.85
+  ],
+  "que": "Planta de hoja grande (filodendro)"
+ },
+ "arbusto": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.6,
+   0.6,
+   0.5
+  ],
+  "que": "Arbusto redondo bajo"
+ },
+ "arbol fino": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.6,
+   1.6,
+   6.0
+  ],
+  "que": "Árbol fino de copa liviana; manda el alto"
+ },
+ "cantero": {
+  "tipo": "caja",
+  "medidas": [
+   3.0,
+   0.9,
+   0.5
+  ],
+  "que": "Cantero de hormigón con sus plantas",
+  "op": "plantas: lista de hoja grande, helecho, arbusto"
+ },
+ "torre de hornos": {
+  "tipo": "placard",
+  "medidas": [
+   0.6,
+   0.65,
+   2.4
+  ],
+  "que": "Columna con horno y microondas, entre la mesada y la heladera",
+  "op": "frente: material"
+ },
+ "nicho abierto": {
+  "tipo": "placard",
+  "medidas": [
+   0.6,
+   0.35,
+   0.9
+  ],
+  "que": "Nicho de roble con luz, para la esquina de las alacenas (poner \"z\": 1.5)",
+  "op": "frente: material; objetos: true o false"
+ },
+ "lampara ratan campana": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.61,
+   0.6,
+   0.77
+  ],
+  "que": "Colgante de fibra tejida, campana (poner \"con_techo\": true)",
+  "modelo": {
+   "archivo": "kloe_rattan_pendant.blend",
+   "vuelco": 180
+  }
+ },
+ "lampara ratan ovalada": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.69,
+   0.58,
+   0.74
+  ],
+  "que": "Colgante de fibra tejida, ovalado (poner \"con_techo\": true)",
+  "modelo": {
+   "archivo": "sepherina_rattan_pendant.blend",
+   "vuelco": 180
+  }
+ },
+ "lampara domo": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.38,
+   0.38,
+   1.21
+  ],
+  "que": "Colgante negro en media esfera, con cable y florón (poner \"con_techo\": true)",
+  "modelo": {
+   "archivo": "dome_pendant_light.blend",
+   "vuelco": 180
+  }
+ },
+ "butaca de madera": {
+  "tipo": "sillon",
+  "medidas": [
+   0.9,
+   1.32,
+   1.13
+  ],
+  "que": "Butaca de madera maciza con almohadones de lino",
+  "modelo": {
+   "archivo": "modern_wooden_lounge_chair.blend",
+   "giro": 180
+  }
+ },
+ "mesa baja maciza": {
+  "tipo": "caja",
+  "medidas": [
+   1.0,
+   1.0,
+   0.4
+  ],
+  "que": "Mesa baja de roble de líneas simples",
+  "modelo": {
+   "archivo": "minimalist_oak_coffee_table.blend"
+  }
+ },
+ "banqueta de caña": {
+  "tipo": "silla",
+  "medidas": [
+   0.41,
+   0.41,
+   0.87
+  ],
+  "que": "Banqueta de barra de madera con respaldo de esterilla",
+  "modelo": {
+   "archivo": "cane_oak_bar_stool.blend",
+   "giro": -90
+  }
+ },
+ "banqueta tauari": {
+  "tipo": "silla",
+  "medidas": [
+   0.51,
+   0.48,
+   0.9
+  ],
+  "que": "Banqueta de barra de madera con respaldo corto",
+  "modelo": {
+   "archivo": "tauari_bar_stool.blend",
+   "giro": 180
+  }
+ },
+ "banquito": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.27,
+   0.18,
+   0.18
+  ],
+  "que": "Banquito rústico bajo de madera",
+  "modelo": {
+   "archivo": "wooden_stool_02/wooden_stool_02.blend"
+  }
+ },
+ "aparador": {
+  "tipo": "placard",
+  "medidas": [
+   2.44,
+   0.52,
+   0.68
+  ],
+  "que": "Aparador bajo de madera, dos puertas",
+  "modelo": {
+   "archivo": "aparador_y_canasto.blend",
+   "giro": 180,
+   "solo": [
+    "modern_wooden_cabinet_body",
+    "modern_wooden_cabinet_door_l",
+    "modern_wooden_cabinet_door_r"
+   ]
+  }
+ },
+ "canasto": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.35,
+   0.25,
+   0.2
+  ],
+  "que": "Canasto de mimbre con tapa",
+  "modelo": {
+   "archivo": "aparador_y_canasto.blend",
+   "solo": [
+    "wicker_basket_02_base",
+    "wicker_basket_02_lid"
+   ]
+  }
+ },
+ "griferia de cocina": {
+  "tipo": "caja",
+  "medidas": [
+   0.11,
+   0.27,
+   0.38
+  ],
+  "que": "Grifería negra alta de cocina (\"z\" = alto de la mesada)",
+  "modelo": {
+   "archivo": "delta_trinsic_kitchen_faucet.blend",
+   "giro": 180
+  }
+ },
+ "jarrones": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.22,
+   0.1,
+   0.27
+  ],
+  "que": "Dos jarrones de cerámica blanca y negra",
+  "modelo": {
+   "archivo": "ceramic_vases_set.blend"
+  }
+ },
+ "anfora": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.26,
+   0.26,
+   0.44
+  ],
+  "que": "Vasija de cerámica antigua",
+  "modelo": {
+   "archivo": "antique_ceramic_vase_01/antique_ceramic_vase_01.blend"
+  }
+ },
+ "jarron": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.22,
+   0.22,
+   0.31
+  ],
+  "que": "Jarrón de cerámica",
+  "modelo": {
+   "archivo": "ceramic_vase_02/ceramic_vase_02.gltf"
+  }
+ },
+ "fuente de madera": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.27,
+   0.27,
+   0.04
+  ],
+  "que": "Fuente de madera tallada",
+  "modelo": {
+   "archivo": "carved_wooden_plate/carved_wooden_plate.gltf",
+   "manda": "ancho"
+  }
+ },
+ "limon": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.07,
+   0.07,
+   0.1
+  ],
+  "que": "Limón, para una fuente",
+  "modelo": {
+   "archivo": "lemon/lemon.gltf"
+  }
+ },
+ "almohada mullida": {
+  "tipo": "caja",
+  "medidas": [
+   0.65,
+   0.6,
+   0.36
+  ],
+  "que": "Almohada blanca mullida, acostada",
+  "modelo": {
+   "archivo": "pillow_plush.blend"
+  }
+ },
+ "almohadon rustico": {
+  "tipo": "caja",
+  "medidas": [
+   0.6,
+   0.27,
+   0.38
+  ],
+  "que": "Almohadón de lino con guarda de cuero, parado",
+  "modelo": {
+   "archivo": "pillow_linen_rustic.blend"
+  }
+ },
+ "agave": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.87,
+   1.82,
+   1.49
+  ],
+  "que": "Agave",
+  "modelo": {
+   "archivo": "agave_sisalana_maxtree.blend"
+  }
+ },
+ "olivo": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.44,
+   1.48,
+   1.31
+  ],
+  "que": "Olivo joven de hoja dorada, no verde (para olivo verde: arbol de copa); manda el alto",
+  "modelo": {
+   "archivo": "montra_olive_tree.blend"
+  }
+ },
+ "arbol de copa": {
+  "tipo": "cilindro",
+  "medidas": [
+   4.76,
+   4.82,
+   5.03
+  ],
+  "que": "Árbol de 5 m tipo olivo. Muy pesado: 1,3 millones de vértices, usar uno o dos",
+  "modelo": {
+   "archivo": "island_tree_01/island_tree_01.gltf"
+  }
+ },
+ "pampa": {
+  "tipo": "cilindro",
+  "medidas": [
+   2.12,
+   2.17,
+   2.67
+  ],
+  "que": "Cortadera con penachos",
+  "modelo": {
+   "archivo": "pampas_grass.blend"
+  }
+ },
+ "pasto seco": {
+  "tipo": "cilindro",
+  "medidas": [
+   2.58,
+   1.45,
+   1.01
+  ],
+  "que": "Mata de pasto seco fino",
+  "modelo": {
+   "archivo": "grass_dead_dry_thin.blend",
+   "solo": [
+    "Grass Dead Dry Thin "
+   ]
+  }
+ },
+ "pasto seco bajo": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.26,
+   1.23,
+   0.07
+  ],
+  "que": "Pasto seco a ras del suelo",
+  "modelo": {
+   "archivo": "dry_grass.blend",
+   "manda": "ancho"
+  }
+ },
+ "mata de pasto": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.32,
+   0.33,
+   0.15
+  ],
+  "que": "Mata verde chica, para repetir",
+  "op": "variante: 1 a 5",
+  "modelo": {
+   "archivo": "grass_medium_01/grass_medium_01.blend",
+   "variantes": [
+    [
+     "grass_medium_01_geonodes_large_a_LOD0"
+    ],
+    [
+     "grass_medium_01_geonodes_large_b_LOD0"
+    ],
+    [
+     "grass_medium_01_geonodes_large_c_LOD0"
+    ],
+    [
+     "grass_medium_01_geonodes_mid_a_LOD0"
+    ],
+    [
+     "grass_medium_01_geonodes_mid_b_LOD0"
+    ]
+   ]
+  }
+ },
+ "othonna": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.09,
+   1.02,
+   1.97
+  ],
+  "que": "Arbusto ceniciento de zona seca",
+  "op": "variante: 1 a 4",
+  "modelo": {
+   "archivo": "othonna_cerarioides/othonna_cerarioides.blend",
+   "variantes": [
+    [
+     "othonna_cerarioides_a_LOD0"
+    ],
+    [
+     "othonna_cerarioides_b_LOD0"
+    ],
+    [
+     "othonna_cerarioides_c_LOD0"
+    ],
+    [
+     "othonna_cerarioides_d_LOD0"
+    ]
+   ]
+  }
+ },
+ "arbusto grande": {
+  "tipo": "cilindro",
+  "medidas": [
+   4.16,
+   5.05,
+   3.24
+  ],
+  "que": "Arbusto grande de monte (hasta 480 mil vértices)",
+  "op": "variante: 1 a 3, de grande a chico",
+  "modelo": {
+   "archivo": "searsia_burchellii/searsia_burchellii.gltf",
+   "variantes": [
+    [
+     "searsia_burchellii_large_LOD0"
+    ],
+    [
+     "searsia_burchellii_medium_LOD0"
+    ],
+    [
+     "searsia_burchellii_small_LOD0"
+    ]
+   ]
+  }
+ },
+ "arbusto de ramas": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.81,
+   1.97,
+   2.34
+  ],
+  "que": "Arbusto de hoja fina; las variantes 6 y 7 sirven de ramas para un jarrón",
+  "op": "variante: 1 a 7, de grande a chico",
+  "modelo": {
+   "archivo": "searsia_lucida/searsia_lucida.gltf",
+   "variantes": [
+    [
+     "searsia_lucida_a_LOD0"
+    ],
+    [
+     "searsia_lucida_b_LOD0"
+    ],
+    [
+     "searsia_lucida_c_LOD0"
+    ],
+    [
+     "searsia_lucida_d_LOD0"
+    ],
+    [
+     "searsia_lucida_e_LOD0"
+    ],
+    [
+     "searsia_lucida_f_LOD0"
+    ],
+    [
+     "searsia_lucida_g_LOD0"
+    ]
+   ]
+  }
+ },
+ "didelta": {
+  "tipo": "cilindro",
+  "medidas": [
+   2.12,
+   1.86,
+   2.07
+  ],
+  "que": "Mata baja de hoja carnosa",
+  "op": "variante: 1 a 3, de grande a chico",
+  "modelo": {
+   "archivo": "didelta_spinosa/didelta_spinosa.gltf",
+   "variantes": [
+    [
+     "didelta_spinosa_large_LOD0"
+    ],
+    [
+     "didelta_spinosa_medium_LOD0"
+    ],
+    [
+     "didelta_spinosa_small_LOD0"
+    ]
+   ]
+  }
+ },
+ "rooibos": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.7,
+   0.84,
+   0.54
+  ],
+  "que": "Arbusto bajo de hoja fina",
+  "op": "variante: 1 a 5, de grande a chico",
+  "modelo": {
+   "archivo": "wild_rooibos_bush/wild_rooibos_bush.gltf",
+   "variantes": [
+    [
+     "wild_rooibos_bush_a"
+    ],
+    [
+     "wild_rooibos_bush_b"
+    ],
+    [
+     "wild_rooibos_bush_c"
+    ],
+    [
+     "wild_rooibos_bush_d"
+    ],
+    [
+     "wild_rooibos_bush_e"
+    ]
+   ]
+  }
+ },
+ "roca": {
+  "tipo": "caja",
+  "medidas": [
+   1.27,
+   1.83,
+   1.0
+  ],
+  "que": "Roca grande redondeada",
+  "modelo": {
+   "archivo": "boulder_01/boulder_01.blend",
+   "solo": [
+    "boulder_01_LOD0"
+   ]
+  }
+ },
+ "roca larga": {
+  "tipo": "caja",
+  "medidas": [
+   2.53,
+   1.23,
+   0.88
+  ],
+  "que": "Roca larga y baja",
+  "modelo": {
+   "archivo": "namaqualand_boulder_02/namaqualand_boulder_02.gltf",
+   "manda": "ancho"
+  }
+ },
+ "roca alta": {
+  "tipo": "caja",
+  "medidas": [
+   2.52,
+   2.5,
+   1.9
+  ],
+  "que": "Roca grande, 1,90 m",
+  "modelo": {
+   "archivo": "namaqualand_boulder_04/namaqualand_boulder_04.gltf"
+  }
+ },
+ "roca mediana": {
+  "tipo": "caja",
+  "medidas": [
+   1.36,
+   0.75,
+   0.54
+  ],
+  "que": "Roca mediana",
+  "modelo": {
+   "archivo": "namaqualand_boulder_05/namaqualand_boulder_05.gltf"
+  }
+ },
+ "piedra": {
+  "tipo": "caja",
+  "medidas": [
+   0.23,
+   0.22,
+   0.15
+  ],
+  "que": "Piedra angulosa, para repetir",
+  "op": "variante: 1 a 4",
+  "modelo": {
+   "archivo": "namaqualand_rocks_01/namaqualand_rocks_01.blend",
+   "variantes": [
+    [
+     "namaqualand_rocks_01_a_LOD0"
+    ],
+    [
+     "namaqualand_rocks_01_b_LOD0"
+    ],
+    [
+     "namaqualand_rocks_01_c_LOD0"
+    ],
+    [
+     "namaqualand_rocks_01_d_LOD0"
+    ]
+   ]
+  }
+ },
+ "canto rodado": {
+  "tipo": "caja",
+  "medidas": [
+   0.08,
+   0.06,
+   0.04
+  ],
+  "que": "Piedra chica redondeada, para repetir",
+  "op": "variante: 1 a 5",
+  "modelo": {
+   "archivo": "namaqualand_stones_01/namaqualand_stones_01.gltf",
+   "variantes": [
+    [
+     "namaqualand_stones_01_a"
+    ],
+    [
+     "namaqualand_stones_01_b"
+    ],
+    [
+     "namaqualand_stones_01_c"
+    ],
+    [
+     "namaqualand_stones_01_d"
+    ],
+    [
+     "namaqualand_stones_01_e"
+    ]
+   ]
+  }
+ },
+ "corteza": {
+  "tipo": "caja",
+  "medidas": [
+   0.19,
+   0.4,
+   0.07
+  ],
+  "que": "Corteza y ramas secas en el suelo",
+  "op": "variante: 1 a 4",
+  "modelo": {
+   "archivo": "bark_debris_01/bark_debris_01.blend",
+   "variantes": [
+    [
+     "bark_debris_01_a_LOD0"
+    ],
+    [
+     "bark_debris_01_b_LOD0"
+    ],
+    [
+     "bark_debris_01_c_LOD0"
+    ],
+    [
+     "bark_debris_01_d_LOD0"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,838 @@
+{
+ "proyecto": "Casa de ejemplo",
+ "_ejes": "metros; +X este, +Y norte, z hacia arriba, piso terminado en 0; rumbos en grados de brujula: 0 = norte, 90 = este",
+ "de_donde": {
+  "cortes": "no hay",
+  "techo": "cliente",
+  "alto del techo": "supuesto",
+  "aleros": "foto 1",
+  "cielorrasos": "cliente",
+  "ventanas": "supuesto",
+  "V-01": "foto 1",
+  "puertas": "cliente",
+  "paredes bajas": "cliente",
+  "niveles": "foto 1",
+  "otros pisos": "cliente",
+  "no se ve en planta": "foto 2: una lámpara sobre la isla",
+  "norte": "está en el plano"
+ },
+ "muros": [
+  {
+   "id": "M1",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    7.2,
+    0
+   ],
+   "espesor": 0.2,
+   "material": [
+    "revoque",
+    "ladrillo"
+   ]
+  },
+  {
+   "id": "M2",
+   "a": [
+    7.2,
+    0
+   ],
+   "b": [
+    7.2,
+    5
+   ],
+   "espesor": 0.2
+  },
+  {
+   "id": "M3",
+   "a": [
+    7.2,
+    5
+   ],
+   "b": [
+    0,
+    5
+   ],
+   "espesor": 0.2
+  },
+  {
+   "id": "M4",
+   "a": [
+    0,
+    5
+   ],
+   "b": [
+    0,
+    0
+   ],
+   "espesor": 0.2
+  },
+  {
+   "id": "M5",
+   "a": [
+    5.2,
+    5
+   ],
+   "b": [
+    5.2,
+    2.6
+   ],
+   "espesor": 0.1
+  },
+  {
+   "id": "M6",
+   "a": [
+    5.2,
+    2.6
+   ],
+   "b": [
+    7.2,
+    2.6
+   ],
+   "espesor": 0.1
+  },
+  {
+   "id": "M7",
+   "a": [
+    7.2,
+    0
+   ],
+   "b": [
+    10.917,
+    0.79
+   ],
+   "espesor": 0.2
+  },
+  {
+   "id": "M8",
+   "a": [
+    10.917,
+    0.79
+   ],
+   "b": [
+    10.127,
+    4.507
+   ],
+   "espesor": 0.2
+  },
+  {
+   "id": "M9",
+   "a": [
+    10.127,
+    4.507
+   ],
+   "b": [
+    7.2,
+    3.885
+   ],
+   "espesor": 0.2
+  }
+ ],
+ "aberturas": [
+  {
+   "codigo": "P-01",
+   "muro": "M1",
+   "tipo": "corrediza",
+   "centro": 3.0,
+   "ancho": 2.6,
+   "alto": 2.2,
+   "abierta": true,
+   "corre_hacia": "a"
+  },
+  {
+   "codigo": "P-02",
+   "muro": "M2",
+   "tipo": "puerta",
+   "centro": 1.7,
+   "ancho": 0.9,
+   "alto": 2.05,
+   "abierta": 120,
+   "bisagra": "a",
+   "abre_hacia": "derecha"
+  },
+  {
+   "codigo": "P-03",
+   "muro": "M6",
+   "tipo": "puerta",
+   "centro": 0.75,
+   "ancho": 0.8,
+   "alto": 2.05,
+   "bisagra": "a",
+   "abre_hacia": "izquierda"
+  },
+  {
+   "codigo": "V-01",
+   "muro": "M1",
+   "tipo": "paño fijo",
+   "centro": 5.8,
+   "ancho": 1.6,
+   "alto": 1.9,
+   "antepecho": 0.3
+  },
+  {
+   "codigo": "V-02",
+   "muro": "M3",
+   "tipo": "ventana",
+   "centro": 4.9,
+   "ancho": 1.8,
+   "alto": 1.0,
+   "antepecho": 1.05
+  },
+  {
+   "codigo": "V-03",
+   "muro": "M4",
+   "tipo": "ventana",
+   "centro": 3.4,
+   "ancho": 1.4,
+   "alto": 1.3,
+   "antepecho": 0.9
+  },
+  {
+   "codigo": "V-04",
+   "muro": "M3",
+   "tipo": "ventana",
+   "centro": 0.65,
+   "ancho": 0.6,
+   "alto": 0.45,
+   "antepecho": 1.75
+  },
+  {
+   "codigo": "V-05",
+   "muro": "M8",
+   "tipo": "ventana",
+   "centro": 1.7,
+   "ancho": 1.8,
+   "alto": 1.4,
+   "antepecho": 0.8
+  }
+ ],
+ "ambientes": [
+  {
+   "nombre": "Estar y cocina",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.2,
+     0
+    ],
+    [
+     7.2,
+     2.6
+    ],
+    [
+     5.2,
+     2.6
+    ],
+    [
+     5.2,
+     5
+    ],
+    [
+     0,
+     5
+    ]
+   ],
+   "cielo": "techo",
+   "piso": "roble de piso"
+  },
+  {
+   "nombre": "Baño",
+   "poligono": [
+    [
+     5.2,
+     2.6
+    ],
+    [
+     7.2,
+     2.6
+    ],
+    [
+     7.2,
+     5
+    ],
+    [
+     5.2,
+     5
+    ]
+   ],
+   "cielo": 2.45,
+   "piso": "ceramica"
+  },
+  {
+   "nombre": "Dormitorio",
+   "poligono": [
+    [
+     7.2,
+     0
+    ],
+    [
+     10.917,
+     0.79
+    ],
+    [
+     10.127,
+     4.507
+    ],
+    [
+     7.2,
+     3.885
+    ]
+   ],
+   "cielo": 2.5,
+   "piso": "roble de piso"
+  },
+  {
+   "nombre": "Galería",
+   "poligono": [
+    [
+     0,
+     -2.4
+    ],
+    [
+     7.2,
+     -2.4
+    ],
+    [
+     7.2,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "abierto": true,
+   "piso": "deck"
+  }
+ ],
+ "muebles": [
+  {
+   "id": "mesada",
+   "tipo": "mesada",
+   "centro": [
+    2.3,
+    4.6
+   ],
+   "frente": 180,
+   "medidas": [
+    3.2,
+    0.6,
+    0.9
+   ],
+   "bacha": 0.0,
+   "anafe": 1.1
+  },
+  {
+   "id": "heladera",
+   "tipo": "placard",
+   "centro": [
+    4.3,
+    4.57
+   ],
+   "frente": 180,
+   "medidas": [
+    0.66,
+    0.66,
+    1.8
+   ],
+   "material2": "negro",
+   "pieza": "heladera"
+  },
+  {
+   "id": "isla",
+   "tipo": "isla",
+   "centro": [
+    2.3,
+    3.0
+   ],
+   "frente": 0,
+   "medidas": [
+    1.9,
+    0.8,
+    0.9
+   ],
+   "pieza": "barra",
+   "op": {
+    "punta": "derecha"
+   }
+  },
+  {
+   "id": "sofa",
+   "tipo": "sofa",
+   "centro": [
+    0.56,
+    1.35
+   ],
+   "frente": 90,
+   "medidas": [
+    2.0,
+    0.9,
+    0.8
+   ],
+   "pieza": "sofa",
+   "op": {
+    "materiales": {
+     "lino gris claro": "lino arena"
+    }
+   }
+  },
+  {
+   "id": "alfombra",
+   "tipo": "caja",
+   "centro": [
+    1.6,
+    1.35
+   ],
+   "medidas": [
+    1.9,
+    2.2,
+    0.012
+   ],
+   "material": "alfombra"
+  },
+  {
+   "id": "mesa baja",
+   "tipo": "cilindro",
+   "centro": [
+    1.8,
+    1.35
+   ],
+   "medidas": [
+    0.7,
+    0.7,
+    0.35
+   ],
+   "material": "madera",
+   "pieza": "mesa redonda"
+  },
+  {
+   "id": "mesa",
+   "tipo": "mesa",
+   "centro": [
+    5.45,
+    0.75
+   ],
+   "frente": 0,
+   "medidas": [
+    1.4,
+    0.8,
+    0.75
+   ],
+   "pieza": "mesa de comedor"
+  },
+  {
+   "id": "silla 1",
+   "tipo": "silla",
+   "centro": [
+    5.1,
+    1.2
+   ],
+   "frente": 180,
+   "pieza": "silla wishbone"
+  },
+  {
+   "id": "silla 2",
+   "tipo": "silla",
+   "centro": [
+    5.8,
+    1.2
+   ],
+   "frente": 180,
+   "pieza": "silla wishbone"
+  },
+  {
+   "id": "cama",
+   "tipo": "cama",
+   "centro": [
+    8.797,
+    3.061
+   ],
+   "frente": 168,
+   "medidas": [
+    1.6,
+    2.05,
+    1.0
+   ],
+   "pieza": "cama",
+   "op": {
+    "acento": "lino gris"
+   }
+  },
+  {
+   "id": "mesa de luz 1",
+   "tipo": "mesa de luz",
+   "centro": [
+    7.59,
+    3.65
+   ],
+   "frente": 168,
+   "medidas": [
+    0.4,
+    0.38,
+    0.5
+   ],
+   "pieza": "mesa de luz"
+  },
+  {
+   "id": "mesa de luz 2",
+   "tipo": "mesa de luz",
+   "centro": [
+    9.644,
+    4.087
+   ],
+   "frente": 168,
+   "medidas": [
+    0.4,
+    0.38,
+    0.5
+   ],
+   "pieza": "mesa de luz"
+  },
+  {
+   "id": "placard",
+   "tipo": "placard",
+   "centro": [
+    9.847,
+    0.98
+   ],
+   "frente": 348,
+   "medidas": [
+    1.8,
+    0.6,
+    2.3
+   ],
+   "pieza": "vestidor abierto"
+  },
+  {
+   "id": "ducha",
+   "tipo": "ducha",
+   "centro": [
+    5.71,
+    4.44
+   ],
+   "frente": 180,
+   "medidas": [
+    0.9,
+    0.9,
+    2.0
+   ]
+  },
+  {
+   "id": "inodoro",
+   "tipo": "inodoro",
+   "centro": [
+    6.65,
+    4.55
+   ],
+   "frente": 180,
+   "pieza": "inodoro suspendido"
+  },
+  {
+   "id": "vanitory",
+   "tipo": "vanitory",
+   "centro": [
+    6.87,
+    3.45
+   ],
+   "frente": 270,
+   "pieza": "bacha",
+   "op": {
+    "objetos": false
+   }
+  },
+  {
+   "id": "sillon 1",
+   "tipo": "sillon",
+   "centro": [
+    5.6,
+    -0.75
+   ],
+   "frente": 180,
+   "pieza": "butaca"
+  },
+  {
+   "id": "sillon 2",
+   "tipo": "sillon",
+   "centro": [
+    6.6,
+    -0.75
+   ],
+   "frente": 180,
+   "pieza": "butaca"
+  },
+  {
+   "id": "poste 1",
+   "tipo": "caja",
+   "centro": [
+    0.12,
+    -2.28
+   ],
+   "medidas": [
+    0.14,
+    0.14,
+    "techo"
+   ],
+   "material": "madera"
+  },
+  {
+   "id": "poste 2",
+   "tipo": "caja",
+   "centro": [
+    2.3,
+    -2.28
+   ],
+   "medidas": [
+    0.14,
+    0.14,
+    "techo"
+   ],
+   "material": "madera"
+  },
+  {
+   "id": "poste 3",
+   "tipo": "caja",
+   "centro": [
+    4.9,
+    -2.28
+   ],
+   "medidas": [
+    0.14,
+    0.14,
+    "techo"
+   ],
+   "material": "madera"
+  },
+  {
+   "id": "poste 4",
+   "tipo": "caja",
+   "centro": [
+    7.08,
+    -2.28
+   ],
+   "medidas": [
+    0.14,
+    0.14,
+    "techo"
+   ],
+   "material": "madera"
+  },
+  {
+   "id": "lampara isla",
+   "tipo": "cilindro",
+   "centro": [
+    2.3,
+    3.0
+   ],
+   "medidas": [
+    0.3,
+    0.3,
+    0.22
+   ],
+   "z": 1.95,
+   "material": "pantalla",
+   "con_techo": true,
+   "pieza": "lampara cono"
+  },
+  {
+   "id": "cable isla",
+   "tipo": "cilindro",
+   "centro": [
+    2.3,
+    3.0
+   ],
+   "medidas": [
+    0.012,
+    0.012,
+    "techo"
+   ],
+   "z": 2.16,
+   "material": "negro",
+   "con_techo": true
+  },
+  {
+   "id": "cantero 1",
+   "tipo": "caja",
+   "pieza": "cantero",
+   "centro": [
+    -1.0,
+    -3.4
+   ],
+   "medidas": [
+    2.4,
+    0.8,
+    0.45
+   ],
+   "z": -0.32
+  },
+  {
+   "id": "arbol 1",
+   "tipo": "cilindro",
+   "pieza": "arbol fino",
+   "centro": [
+    9.6,
+    -2.2
+   ],
+   "medidas": [
+    1.6,
+    1.6,
+    5.5
+   ],
+   "z": -0.32
+  }
+ ],
+ "techo": [
+  {
+   "id": "T1",
+   "tipo": "un agua",
+   "poligono": [
+    [
+     0,
+     -2.4
+    ],
+    [
+     7.2,
+     -2.4
+    ],
+    [
+     7.2,
+     5
+    ],
+    [
+     0,
+     5
+    ]
+   ],
+   "alto": 2.75,
+   "pendiente": 0.1,
+   "sube_hacia": 180,
+   "alero": [
+    0.5,
+    0,
+    0.5,
+    0.5
+   ],
+   "espesor": 0.2,
+   "material": "techo",
+   "material_inferior": "madera clara"
+  },
+  {
+   "id": "T2",
+   "poligono": [
+    [
+     7.2,
+     0
+    ],
+    [
+     10.917,
+     0.79
+    ],
+    [
+     10.127,
+     4.507
+    ],
+    [
+     7.2,
+     3.885
+    ]
+   ],
+   "alto": 2.5,
+   "alero": [
+    0.4,
+    0.4,
+    0.4,
+    null
+   ],
+   "espesor": 0.18
+  }
+ ],
+ "exterior": {
+  "terreno": {
+   "z": -0.32,
+   "material": "pasto"
+  },
+  "pisos": [
+   {
+    "nombre": "Sendero",
+    "poligono": [
+     [
+      2.9,
+      -14
+     ],
+     [
+      4.3,
+      -14
+     ],
+     [
+      4.3,
+      -2.72
+     ],
+     [
+      2.9,
+      -2.72
+     ]
+    ],
+    "z": -0.3,
+    "material": "piedra"
+   }
+  ],
+  "escalones": [
+   {
+    "desde": [
+     3.6,
+     -2.4
+    ],
+    "baja_hacia": 180,
+    "ancho": 2.2,
+    "cantidad": 1,
+    "huella": 0.35,
+    "material": "piedra"
+   }
+  ],
+  "fondo": {},
+  "sol": {
+   "rumbo": 215,
+   "altura": 42,
+   "fuerza": 3.5
+  }
+ },
+ "materiales": {
+  "revoque": {
+   "color": "#E9E4DA"
+  },
+  "ladrillo": {
+   "color": "#B5795A",
+   "rugosidad": 0.9
+  },
+  "madera clara": {
+   "color": "#CDAE86"
+  },
+  "ceramica": {
+   "color": "#D9DAD6",
+   "rugosidad": 0.3
+  },
+  "alfombra": {
+   "color": "#DCD5C7",
+   "rugosidad": 1.0
+  },
+  "pantalla": {
+   "color": "#F2E3C4",
+   "emite": 2.0
+  }
+ },
+ "fotos": [
+  {
+   "archivo": "fotos/01-galeria.jpg",
+   "decide": "ladrillo visto afuera y madera clara bajo el techo"
+  },
+  {
+   "archivo": "fotos/02-cocina.jpg",
+   "decide": "frentes lisos y mesada de piedra gris"
+  }
+ ],
+ "plano": {}
+}

@@ -1,0 +1,41 @@
+{
+ "proyecto": "Casa de ejemplo",
+ "_ejes": "metros; +Y norte, +X este; rumbo en grados de brujula: 0 = norte, 90 = este",
+ "modelo": "modelo.blend",
+ "fps": 24,
+ "sensor_mm": 36,
+ "suelo": "suelo.npz",
+ "suelo_z": 0.0,
+ "limites": {
+  "comun": {"dur_min": 5.0, "dur_max": 8.0, "lentes_distintas": 3, "ojos": 1.6, "rodilla": 0.45, "cintura": 1.0, "holgura": 0.35, "holgura_puerta": 0.25, "suavizado_suelo": 0.4, "suavizado_vista": 0.25},
+  "pie": {"vel": 1.0, "vel_cuarto": 0.6, "giro": 15, "giro_total": 60, "cabeceo": 6, "lente": [24, 28], "lente_cuarto": [20, 24], "tolerancia_ojos": 0.12, "acel": 1.8, "rampa": 1.0},
+  "aereo": {"giro": 12, "pico_sobre_media": 1.5, "lente": [24, 28], "acel": 6.0, "rampa": 2.0}
+ },
+ "cuartos": [
+  {"nombre": "Estar y cocina", "poligono": [[-0.11, -0.11], [7.31, -0.11], [7.31, 2.66], [5.26, 2.66], [5.26, 5.11], [-0.11, 5.11]]},
+  {"nombre": "Baño", "poligono": [[5.14, 2.54], [7.31, 2.54], [7.31, 5.11], [5.14, 5.11]]},
+  {"nombre": "Dormitorio", "poligono": [[7.09, -0.136], [11.047, 0.705], [10.212, 4.637], [7.09, 3.974]]}
+ ],
+ "puertas": [
+  {"nombre": "P-01 Estar y cocina / Galería", "centro": [3.638, 0.0], "radio": 0.7},
+  {"nombre": "P-02 Estar y cocina / Dormitorio", "centro": [7.2, 1.7], "radio": 0.6}
+ ],
+ "plano": {"imagen": "control-planta.jpg", "origen": [-0.9, 5.9], "px_m": 141.5428, "ventana": [-0.9, -3.3, 11.82, 5.9]},
+ "tomas": [
+  {"id": "T01", "nombre": "Cae el techo", "tipo": "aereo", "lente": 28, "techo": [0.45, 0.88], "techo_desde": 22, "dur": 8.0,
+   "puntos": [[5.2, -0.4, 20.0], [5.2, -8.0, 16.5], [5.0, -14.5, 9.5]],
+   "mirar": [{"en": 0, "rumbo": 0, "cabeceo": -90}, {"en": 1, "rumbo": 0, "cabeceo": -30}]},
+  {"id": "T02", "nombre": "Llegada por el sendero", "tipo": "pie", "lente": 28,
+   "puntos": [[3.6, -8.0], [3.64, -2.6]],
+   "mirar": [{"rumbo": 0, "cabeceo": 1}]},
+  {"id": "T03", "nombre": "Por la puerta corrediza", "tipo": "pie", "lente": 24,
+   "puntos": [[3.64, -1.7], [3.64, 1.3]],
+   "mirar": [{"en": 0, "rumbo": 0, "cabeceo": -3}, {"en": 1, "rumbo": -18, "cabeceo": -5}]},
+  {"id": "T04", "nombre": "Entrada al dormitorio", "tipo": "pie", "lente": 20,
+   "puntos": [[6.25, 1.76], [7.2, 1.72], [8.10, 1.50]],
+   "mirar": [{"en": 0.05, "rumbo": 80, "cabeceo": -5}, {"en": 1, "rumbo": 36, "cabeceo": -6}]},
+  {"id": "T05", "nombre": "Galería", "tipo": "pie", "lente": 24,
+   "puntos": [[0.5, -1.75], [3.5, -1.70]],
+   "mirar": [{"en": 0, "rumbo": 70, "cabeceo": -4}, {"en": 1, "rumbo": 82, "cabeceo": -4}]}
+ ]
+}
