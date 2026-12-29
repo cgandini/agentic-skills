@@ -10,6 +10,34 @@ El método: el modelo 3D decide la geometría y la cámara; las fotos deciden el
 
 **Límite honesto:** son imágenes y videos de **anteproyecto**, para aprobar con un cliente, vender o mostrar. No son documentación de obra y no reemplazan a una profesional matriculada. Un plano no dice alturas: la skill pregunta techo, cielorrasos y antepechos, y todo lo que nadie confirmó queda marcado como supuesto (en naranja en la lámina de alturas).
 
+### Un ejemplo real
+
+Una casa de piedra de un proyecto real, la misma del ejemplo real de `floor-plans`. Así fue, paso a paso.
+
+#### 1. El plano
+
+Arranqué de la lámina en blanco y negro que hice con `floor-plans`. De ahí sale el `planta.json`, donde cada muro y cada mueble tiene su medida.
+
+<p align="center"><img src="docs/media/plan.png" alt="Lámina en blanco y negro de una casa de piedra, con cotas" width="440"></p>
+
+#### 2. La casa en 3D
+
+Blender arma la casa con ese archivo, con los materiales y los muebles de la biblioteca de la skill. Mirándola desde arriba y sin techo, controlo que todo esté donde dice el plano.
+
+<p align="center"><img src="docs/media/model-3d.jpg" alt="La misma casa en Blender, vista desde arriba sin techo, con muebles" width="460"></p>
+
+#### 3. Del render a la foto
+
+A la izquierda, el render de Blender. A la derecha, la misma imagen después de pasar por Nano Banana en Google Flow. La IA cambió la terminación, incluso el paisaje de la ventana. La cama y la ventana siguen en su lugar y ninguna pared se movió.
+
+<p align="center"><img src="docs/media/render-blender.jpg" alt="Dormitorio con paredes de piedra, render de Blender" width="49%"> <img src="docs/media/render-finished.jpg" alt="El mismo dormitorio con terminación de foto" width="49%"></p>
+
+#### 4. El recorrido
+
+Unos segundos del video, que es una sola toma de un minuto y medio. La cámara y la geometría salen de Blender. La IA solo pintó unas pocas imágenes fijas, y un programa de la skill llevó esa terminación a cada cuadro con la profundidad exacta del modelo. Por eso la casa no se deforma cuando la cámara avanza. El GIF está achicado: el video original es de 1280x720.
+
+<p align="center"><img src="docs/media/walkthrough.gif" alt="La cámara se acerca a la casa de piedra por el frente" width="640"></p>
+
 ### Qué necesitás
 
 | Programa | Para qué | Costo |
@@ -65,6 +93,34 @@ The method: the 3D model decides the geometry and the camera; the photos decide 
 **Who it is for:** architecture studios, developers, builders, interior designers, and anyone who needs to show a project that does not exist yet.
 
 **Honest limit:** these are **preliminary design** images and videos (anteproyecto), to approve with a client, sell or show. They are not construction documents and do not replace a licensed professional. A floor plan says nothing about heights: the skill asks for the roof, ceilings and sills, and everything nobody confirmed stays marked as assumed (orange on the heights sheet).
+
+### A real example
+
+A stone house from a real project, the same one as in the real example of `floor-plans`. This is how it went, step by step.
+
+#### 1. The plan
+
+I started from the black and white sheet I made with `floor-plans`. From there comes `planta.json`, where every wall and every piece of furniture has its measurements.
+
+<p align="center"><img src="docs/media/plan.png" alt="Black and white sheet of a stone house, with dimensions" width="440"></p>
+
+#### 2. The house in 3D
+
+Blender builds the house from that file, with the materials and furniture from the skill's library. Looking at it from above with no roof, I check that everything sits where the plan says.
+
+<p align="center"><img src="docs/media/model-3d.jpg" alt="The same house in Blender, seen from above with no roof, with furniture" width="460"></p>
+
+#### 3. From render to photo
+
+On the left, the Blender render. On the right, the same image after Nano Banana in Google Flow. The AI changed the finish, even the view through the window. The bed and the window are still in their place and no wall moved.
+
+<p align="center"><img src="docs/media/render-blender.jpg" alt="Bedroom with stone walls, Blender render" width="49%"> <img src="docs/media/render-finished.jpg" alt="The same bedroom with a photographic finish" width="49%"></p>
+
+#### 4. The walkthrough
+
+A few seconds of the video, which is one single take of a minute and a half. The camera and the geometry come from Blender. The AI only painted a few stills, and a program in the skill carried that finish to every frame with the exact depth of the model. That is why the house does not warp as the camera moves. The GIF is scaled down: the original video is 1280x720.
+
+<p align="center"><img src="docs/media/walkthrough.gif" alt="The camera moves towards the front of the stone house" width="640"></p>
 
 ### Requirements
 

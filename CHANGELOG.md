@@ -6,6 +6,10 @@ One version per repository, tagged in git. Each `SKILL.md` also carries its own 
 
 ## [Unreleased]
 
+### Agregado / Added
+- `floor-plans` y `plan-to-walkthrough`: sus README muestran un ejemplo real paso a paso, con imágenes y un GIF del recorrido (`docs/media/` de cada skill).
+  `floor-plans` and `plan-to-walkthrough`: their READMEs show a real example step by step, with pictures and a GIF of the walkthrough (`docs/media/` in each skill).
+
 ## [2.1.0] - 2026-12-28
 
 ### Agregado / Added

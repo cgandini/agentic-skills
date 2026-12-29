@@ -8,6 +8,16 @@ Láminas de arquitectura profesionales (planta, planta de techos, vistas, cortes
 
 **Límite honesto:** son láminas de **anteproyecto**, para pensar, comparar y mostrar. No reemplazan a una profesional matriculada: un plano para presentar en el municipio lo firma y lo responde alguien con matrícula. La skill explica qué tiene que tener ese legajo (`references/conventions.md`), pero nunca presenta sus láminas como aprobadas, y marca "[A CONFIRMAR]" lo que nadie confirmó.
 
+### Un ejemplo real
+
+Una casa de piedra de un proyecto real. Arranqué de este dibujo de la planta, en colores y sin cotas:
+
+<p align="center"><img src="docs/media/drawing.jpg" alt="Dibujo de la planta de una casa de piedra, en colores y sin cotas" width="460"></p>
+
+Con la skill lo pasé a esta lámina en blanco y negro, con los muros cortados en negro y todas las cotas. Para publicarla le recorté el rótulo. La misma lámina sale también en DXF y DWG, para seguir trabajando en cualquier programa de CAD.
+
+<p align="center"><img src="docs/media/cad-sheet.png" alt="Lámina en blanco y negro de la misma casa, con cotas y locales numerados" width="600"></p>
+
 ### Qué necesitás
 
 | Programa | Para qué | Costo |
@@ -56,6 +66,16 @@ Professional architectural sheets (floor plan, roof plan, elevations, sections) 
 **Who it is for:** architects, studios, developers, builders, and anyone who needs to show or compare options for a house before commissioning the project.
 
 **Honest limit:** these are **preliminary design** sheets (anteproyecto), to think, compare and show. They do not replace a licensed professional: a plan submitted to a municipality is signed by someone licensed who answers for it. The skill explains what such a set must contain (`references/conventions.md`), but never presents its sheets as approved, and marks "[A CONFIRMAR]" what nobody confirmed.
+
+### A real example
+
+A stone house from a real project. I started from this drawing of the plan, in colour and with no dimensions:
+
+<p align="center"><img src="docs/media/drawing.jpg" alt="Colour drawing of the plan of a stone house, with no dimensions" width="460"></p>
+
+With the skill I turned it into this black and white sheet, with the cut walls in solid black and every dimension. I cropped the title block before publishing it. The same sheet also comes out as DXF and DWG, to keep working in any CAD program.
+
+<p align="center"><img src="docs/media/cad-sheet.png" alt="Black and white sheet of the same house, with dimensions and numbered rooms" width="600"></p>
 
 ### Requirements
 
