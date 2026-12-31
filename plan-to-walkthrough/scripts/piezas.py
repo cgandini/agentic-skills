@@ -141,12 +141,26 @@ def zapatos(p,x,y,z,mt):
 def cartera(p,x,y,z,mt):
     p.super(x-.15,x+.15,y-.06,y+.06,z,z+.20,mt,8); K=[(x+.075*math.cos(a),y,z+.185+.10*math.sin(a)) for a in[math.pi*i/14 for i in range(15)]]; [p.vara(a,b,.005,.005,mt,8) for a,b in zip(K,K[1:])]
 def canasto(p,x,y,z): p.super(x-.17,x+.17,y-.13,y+.12,z,z+.22,'fibra',9)
-def abierto(p,w,d,h,mods):
-    n=len(mods); a=w/n; e=.018; p.caja(-w/2,w/2,-d/2,-d/2+.012,0,h,'roble'); p.caja(-w/2,w/2,-d/2,d/2-.03,0,.06,'negro'); p.caja(-w/2,w/2,-d/2,d/2,h-e,h,'roble')
-    for i in range(n+1): x=min(max(-w/2+i*a-e/2,-w/2),w/2-e); p.caja(x,x+e,-d/2,d/2,.0,h,'roble')
+def caja_tela(p,x,y,z):                                                      # storage box in cloth, with its lid
+    p.super(x-.19,x+.19,y-.15,y+.13,z,z+.17,'lino greige',14); p.super(x-.195,x+.195,y-.155,y+.135,z+.165,z+.20,'lino greige',14); p.caja(x-.03,x+.03,y+.131,y+.137,z+.08,z+.10,'cuero',.001)
+def abierto(p,w,d,h,mods,telas=None,cajas=None):
+    '''mods: names, or (name, width) in metres; the widths are stretched to fill w. telas: fabrics to choose from. cajas: "tela" for cloth boxes.'''
+    telas=telas or TELAS; guarda=caja_tela if cajas=='tela' else canasto
+    mods=[(m,1) if isinstance(m,str) else tuple(m) for m in mods]; k=w/sum(m[1] for m in mods); X=[-w/2]
+    for m in mods: X.append(X[-1]+m[1]*k)
+    mods=[m[0] for m in mods]; n=len(mods); e=.018; p.caja(-w/2,w/2,-d/2,-d/2+.012,0,h,'roble'); p.caja(-w/2,w/2,-d/2,d/2-.03,0,.06,'negro'); p.caja(-w/2,w/2,-d/2,d/2,h-e,h,'roble')
+    for i in range(n+1): x=min(max(X[i]-e/2,-w/2),w/2-e); p.caja(x,x+e,-d/2,d/2,.0,h,'roble')
     for i,t in enumerate(mods):
-        x0,x1=-w/2+i*a+e/2,-w/2+(i+1)*a-e/2; xm=(x0+x1)/2; est=lambda z: (p.caja(x0,x1,-d/2+.012,d/2-.012,z-e,z,'roble'),p.caja(x0+.02,x1-.02,d/2-.045,d/2-.035,z-e-.006,z-e,'luz calida',.001))
+        x0,x1=X[i]+e/2,X[i+1]-e/2; xm=(x0+x1)/2; est=lambda z: (p.caja(x0,x1,-d/2+.012,d/2-.012,z-e,z,'roble'),p.caja(x0+.02,x1-.02,d/2-.045,d/2-.035,z-e-.006,z-e,'luz calida',.001))
         y=.0
+        if t=='cajones':                                                     # hanging clothes over four drawers with a thin black pull
+            zc=.90; b=x1-x0; hc=(zc-e-.07)/4
+            for c in range(4): z=.07+c*hc; p.caja(x0+.002,x1-.002,-d/2+.012,d/2-.004,z,z+hc-.005,'roble',.002); p.caja(xm-.13,xm+.13,d/2-.006,d/2+.006,z+hc-.022,z+hc-.012,'negro',.001)
+            p.caja(x0,x1,-d/2+.012,d/2-.002,zc-e,zc,'roble'); est(2.02); p.vara((x0,0,1.96),(x1,0,1.96),.011,.011,'negro'); x=x0+.09; mt=Q.choice(telas); lg=.78
+            while x<x1-.07:
+                if Q.random()<.55: mt=Q.choice(telas); lg=Q.uniform(.66,.92)
+                prenda(p,x,1.96,lg,min(.42,d-.03),mt); x+=Q.uniform(.062,.105)
+            guarda(p,x0+b*.27,0,2.02); guarda(p,x0+b*.73,0,2.02); continue
         if t in('largo','corto'):
             if t=='largo': cj=2; zb=.52
             else: cj=0; zb=.08
@@ -154,19 +168,19 @@ def abierto(p,w,d,h,mods):
             p.caja(x0,x1,-d/2+.012,d/2-.006,zb-e,zb,'roble'); est(2.02); L=[1.96] if t=='largo' else [1.96,1.02]
             if t=='corto': est(1.07)
             for zr in L:
-                p.vara((x0,0,zr),(x1,0,zr),.011,.011,'negro'); x=x0+.05; mt=Q.choice(TELAS); lg=(1.05 if t=='largo' else .74)
+                p.vara((x0,0,zr),(x1,0,zr),.011,.011,'negro'); x=x0+.05; mt=Q.choice(telas); lg=(1.05 if t=='largo' else .74)
                 while x<x1-.05:
-                    if Q.random()<.45: mt=Q.choice(TELAS); lg=(Q.uniform(.95,1.28) if t=='largo' else Q.uniform(.68,.80))
+                    if Q.random()<.45: mt=Q.choice(telas); lg=(Q.uniform(.95,1.28) if t=='largo' else Q.uniform(.68,.80))
                     if Q.random()>.07: prenda(p,x,zr,lg,min(.42,d-.03),mt)
                     x+=Q.uniform(.045,.062)
             if t=='largo': zapatos(p,xm-.28,.03,zb,'cuero'); zapatos(p,xm+.05,.03,zb,'camisa negra')
-            for x in(xm-.24,xm+.24): canasto(p,x,0,2.02)
+            for x in(xm-.24,xm+.24): guarda(p,x,0,2.02)
         else:
             Z={'estantes':(.36,.68,1.00,1.32,1.64,2.02),'zapatos':(.30,.54,.78,1.02,1.36,1.70,2.02),'carteras':(.40,.78,1.16,1.54,2.02)}[t]; z0=.06; p.caja(x0,x1,-d/2+.012,d/2-.006,.042,.06,'roble')
             for j,z in enumerate((.06,)+Z):
                 if j: est(z)
                 b=x1-x0; 
-                if z>2: canasto(p,x0+b*.27,0,z); canasto(p,x0+b*.73,0,z); continue
+                if z>2: guarda(p,x0+b*.27,0,z); guarda(p,x0+b*.73,0,z); continue
                 if t=='carteras' and j>1: cartera(p,x0+b*(.30 if j%2 else .66),0,z,Q.choice(['cuero','cuero crudo','camisa negra','lino crudo'])); (pila(p,x0+b*.76,0,z,.26,min(.28,d-.05),3) if j%2 else None)
                 elif t=='estantes' and j>0 or t=='zapatos' and j>4:
                     k=max(2,int(b/.31)); [pila(p,x0+b*(c+.5)/k,0,z,.255,min(.30,d-.05),Q.randint(3,5)) for c in range(k)]
@@ -461,7 +475,7 @@ def _bacha(p,f,w,d,h,op):                                                       
     if op.get('objetos',True) and w>=.9:
         traer(L,f'Mueble {n} vaso',M@parada(.824,.5492,-.38*w+.72*.5239,.50*e-.72*.0824,.72),{'*':'ceramica'},{'Cylinder.002'}); traer(L,f'Mueble {n} frasco',M@parada(.824,.2790,.32*w+.86*.5285,.44*e-.86*.2483,.86),{'*':'frasco','Procedural pearl black painted plastic':'negro'},{'Cylinder.004'})
 def _ducha(p,f,w,d,h,op): traer('black_shower_system',f"Mueble {f['id']}",f['M']@Matrix.Translation((0,-d/2,0))@parada(.96,-.3797),{'*':'negro'})
-def _vestidor(p,f,w,d,h,op): abierto(p,w,d,h,op.get('modulos') or [('largo','corto','estantes','zapatos','carteras')[i%5] if d>=.45 else ('estantes','zapatos','carteras')[i%3] for i in range(max(1,round(w/1.0)))])
+def _vestidor(p,f,w,d,h,op): abierto(p,w,d,h,op.get('modulos') or [('largo','corto','estantes','zapatos','carteras')[i%5] if d>=.45 else ('estantes','zapatos','carteras')[i%3] for i in range(max(1,round(w/1.0)))],op.get('telas'),op.get('cajas'))
 def _planta(cual):
     def fn(p,f,w,d,h,op):                                                       # scaled as a whole to the width asked for (trees: to the height)
         s=op.get('semilla',sum(map(ord,f['id']))%7); su=cual=='arbol fino' and bool(op.get('suelto')); k=(cual,s,str(sorted(_cambia.items())))+(('suelto',) if su else ()); me=_C[k]=_C.get(k) or {'helecho':helecho,'hoja grande':filodendro,'arbusto':arbusto,'arbol fino':lambda s:arbol(s,2.55 if su else 6.5,su)}[cual](s); V=[v.co for v in me.vertices]

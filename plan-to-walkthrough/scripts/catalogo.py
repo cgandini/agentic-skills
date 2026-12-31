@@ -5,7 +5,7 @@
 """
 import json, math, os, sys
 K = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, K); sys.dont_write_bytecode = True; BIB = os.path.join(os.path.dirname(K), 'biblioteca'); C = json.load(open(BIB + '/catalogo.json'))
-MUESTRA = {'mueble tv': dict(z=.24), 'alacena': dict(z=1.5, op={'campana': .4}), 'nicho abierto': dict(z=1.5), 'lampara ratan campana': dict(z=.6), 'lampara ratan ovalada': dict(z=.6), 'lampara domo': dict(z=.6), 'lampara cono': dict(z=.6), 'lampara cesto': dict(z=.6), 'laptop': dict(z=.02), 'pulsador': dict(z=.1)}
+MUESTRA = {'vestidor abierto': dict(op={'modulos': ['corto', 'cajones', 'zapatos'], 'cajas': 'tela'}), 'mueble tv': dict(z=.24), 'alacena': dict(z=1.5, op={'campana': .4}), 'nicho abierto': dict(z=1.5), 'lampara ratan campana': dict(z=.6), 'lampara ratan ovalada': dict(z=.6), 'lampara domo': dict(z=.6), 'lampara cono': dict(z=.6), 'lampara cesto': dict(z=.6), 'laptop': dict(z=.02), 'pulsador': dict(z=.1)}
 try: import bpy
 except ImportError: bpy = None
 if bpy:

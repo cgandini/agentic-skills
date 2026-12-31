@@ -242,7 +242,7 @@
    2.4
   ],
   "que": "Vestidor sin puertas, con ropa, zapatos y luz en los estantes",
-  "op": "modulos: lista de largo, corto, estantes, zapatos, carteras"
+  "op": "modulos: lista de cajones (ropa colgada sobre 4 cajones), largo, corto, estantes, zapatos, carteras; cada uno solo o como [nombre, ancho]. telas: lista de telas de la ropa. cajas: tela (cajas forradas) o canastos"
  },
  "reposera": {
   "tipo": "caja",
