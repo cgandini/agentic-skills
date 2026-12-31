@@ -122,9 +122,10 @@ def malla(filtro, caja, moviles=None):
 
 def medir_suelo(proy, gancho) -> None:
     """Height map of the walkable surfaces around every walking shot, saved next to the JSON."""
-    pts = np.array([p[:2] for t in proy["tomas"] if t["tipo"] == "pie" for p in t["puntos"]], float)
+    pts = [p[:2] for t in proy["tomas"] if t["tipo"] == "pie" for p in t["puntos"]]
+    pts = np.array(pts + [k["p"] for t in proy["tomas"] if t["tipo"] == "continuo" for k in t["paradas"] if len(k["p"]) == 2], float)     # [x, y] = on foot
     if not len(pts):
-        sys.exit("[suelo] there are no walking shots in \"tomas\" yet: design the camera first")
+        sys.exit("[suelo] there are no walking shots or stops in \"tomas\" yet: design the camera first")
     h, (x0, y0), (x1, y1) = 0.05, pts.min(0) - 1.5, pts.max(0) + 1.5
     bvh, _, _ = malla(gancho.suelo, ((x0 - 1, y0 - 1, -50), (x1 + 1, y1 + 1, 50)))
     xs, ys = np.arange(x0, x1, h), np.arange(y0, y1, h)

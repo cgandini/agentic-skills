@@ -287,7 +287,8 @@
    1.6,
    6.0
   ],
-  "que": "Árbol fino de copa liviana; manda el alto"
+  "que": "Árbol fino de copa liviana; manda el alto",
+  "op": "suelto: true, árbol chico de copa abierta y despareja para ver de cerca (2 a 3 m)"
  },
  "cantero": {
   "tipo": "caja",
@@ -935,5 +936,297 @@
     ]
    ]
   }
+ },
+ "inodoro de pie": {
+  "tipo": "inodoro",
+  "medidas": [
+   0.37,
+   0.66,
+   0.8
+  ],
+  "que": "Inodoro de pie con mochila, teclas negras; el alto es el de la mochila"
+ },
+ "bidet de pie": {
+  "tipo": "bidet",
+  "medidas": [
+   0.36,
+   0.56,
+   0.51
+  ],
+  "que": "Bidet de pie, grifería negra; el alto incluye la grifería"
+ },
+ "mesada de pared a pared": {
+  "tipo": "vanitory",
+  "medidas": [
+   1.4,
+   0.28,
+   0.85
+  ],
+  "que": "Mueble de toilette suspendido y angosto, de pared a pared, bacha de piedra al medio, grifería de pared y espejo redondo",
+  "op": "espejo, objetos: true o false"
+ },
+ "tendedero plegable": {
+  "tipo": "caja",
+  "medidas": [
+   1.4,
+   0.49,
+   0.84
+  ],
+  "que": "Tendedero plegable de pared con dos paños tendidos (poner \"z\": 0.88 para que quede a 1,70)",
+  "op": "ropa: true o false (el tendedero queda arriba)"
+ },
+ "pileta de fibra": {
+  "tipo": "caja",
+  "medidas": [
+   6.04,
+   2.76,
+   1.31
+  ],
+  "que": "Pileta de fibra, 6,04 x 2,76 x 1,30, borde fino, escalones y color más azul con la profundidad. La profundidad de los dos primeros escalones (0,24 y 0,42 m) es supuesta. El borde es el tope de la pieza: \"z\" = nivel del deck menos el alto. Para que el césped no la tape, abrir el terreno con \"huecos\" (plan-format.md, exterior)",
+  "op": "agua: true o false"
+ },
+ "pantalla calada": {
+  "tipo": "caja",
+  "medidas": [
+   1.72,
+   0.02,
+   2.7
+  ],
+  "que": "Pantalla de chapa negra calada con hojas; a lo ancho repite el paño de 1,72",
+  "op": "chapa: material"
+ },
+ "cortina": {
+  "tipo": "caja",
+  "medidas": [
+   2.5,
+   0.1,
+   2.8
+  ],
+  "que": "Cortina de lino recogida, con riel negro de punta a punta contra el cielorraso. El ancho es el del riel: la ventana más 10 a 25 cm por lado; el alto, el del cielorraso. Deja pasar luz",
+  "op": "lados: ambos, izquierda, derecha o cerrada; recogida: parte del ancho que ocupa cada paño (0,2); tela y riel: materiales"
+ },
+ "sofa modular": {
+  "tipo": "sofa",
+  "medidas": [
+   2.8,
+   0.95,
+   0.7
+  ],
+  "que": "Sofá bajo de bordes redondos, sin patas",
+  "op": "brazos: ambos, izquierda, derecha o ninguno (de quien se sienta); cuerpos; tela; cojines: lista de [lugar de -1 a 1, tela, giro]"
+ },
+ "puff modular": {
+  "tipo": "caja",
+  "medidas": [
+   0.9,
+   0.95,
+   0.43
+  ],
+  "que": "Módulo suelto del sofá modular: al lado arma la chaise",
+  "op": "tela"
+ },
+ "sillon redondo": {
+  "tipo": "sillon",
+  "medidas": [
+   0.8,
+   0.8,
+   0.7
+  ],
+  "que": "Sillón redondo envolvente, tejido gris",
+  "op": "tela"
+ },
+ "mesa ovalada": {
+  "tipo": "cilindro",
+  "medidas": [
+   1.1,
+   0.65,
+   0.36
+  ],
+  "que": "Mesa baja ovalada o redonda de roble claro, patas torneadas",
+  "op": "patas: cuántas"
+ },
+ "mesa maciza": {
+  "tipo": "mesa",
+  "medidas": [
+   2.2,
+   1.0,
+   0.75
+  ],
+  "que": "Mesa de comedor de madera maciza, tapa gruesa con filete"
+ },
+ "silla de cuero": {
+  "tipo": "silla",
+  "medidas": [
+   0.54,
+   0.54,
+   0.74
+  ],
+  "que": "Silla maciza de roble con asiento y respaldo de cuero terracota",
+  "op": "tela, madera: materiales"
+ },
+ "banqueta de roble": {
+  "tipo": "silla",
+  "medidas": [
+   0.44,
+   0.38,
+   0.66
+  ],
+  "que": "Banqueta de barra de roble claro sin respaldo; el alto es el del asiento"
+ },
+ "isla de hormigon": {
+  "tipo": "isla",
+  "medidas": [
+   2.5,
+   1.1,
+   0.92
+  ],
+  "que": "Isla con tapa de piedra clara que baja en las dos puntas y frente de hormigón en tablas",
+  "op": "vuelo; anafe: metros desde el centro; tapa, frente, listones: materiales; liso: true da paneles lisos (melamina) en vez de tablas"
+ },
+ "cocina de pared": {
+  "tipo": "mesada",
+  "medidas": [
+   2.9,
+   0.62,
+   2.78
+  ],
+  "que": "Cocina de piso a techo: bajo mesada, piedra gris, dos estantes largos con luz y una línea de alacenas arriba",
+  "op": "bacha: metros desde el centro; estantes: true o false; frente, frente_alto, piedra, salpicadero, estante: materiales"
+ },
+ "cama tapizada": {
+  "tipo": "cama",
+  "medidas": [
+   1.6,
+   2.05,
+   0.95
+  ],
+  "que": "Cama baja tapizada sin respaldo, para poner contra el respaldo curvo",
+  "op": "tela, acolchado, acento: telas"
+ },
+ "respaldo curvo": {
+  "tipo": "caja",
+  "medidas": [
+   3.2,
+   0.04,
+   1.25
+  ],
+  "que": "Panel de roble detrás de la cama, con una esquina en curva amplia",
+  "op": "lado: izquierda o derecha de quien lo mira; radio; madera"
+ },
+ "mesa de luz tambor": {
+  "tipo": "mesa de luz",
+  "medidas": [
+   0.42,
+   0.42,
+   0.46
+  ],
+  "que": "Mesa de luz redonda de roble acanalado"
+ },
+ "lampara globo": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.2,
+   0.2,
+   1.4
+  ],
+  "que": "Colgante de vidrio espejado; el alto incluye el cable (poner \"con_techo\": true)",
+  "op": "vidrio: material"
+ },
+ "spot negro": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.08,
+   0.08,
+   0.09
+  ],
+  "que": "Spot negro de aplicar al cielorraso (\"z\" = cielorraso menos 0,09, \"con_techo\": true)",
+  "op": "luz: material"
+ },
+ "aplique exterior": {
+  "tipo": "caja",
+  "medidas": [
+   0.1,
+   0.09,
+   0.2
+  ],
+  "que": "Aplique negro de pared, luz hacia arriba y hacia abajo"
+ },
+ "cuentas": {
+  "tipo": "caja",
+  "medidas": [
+   0.9,
+   0.35,
+   0.08
+  ],
+  "que": "Guirnalda de cuentas grandes de cerámica, para una mesa (\"z\" = alto de la mesa)",
+  "op": "tono: material"
+ },
+ "cuadro": {
+  "tipo": "caja",
+  "medidas": [
+   1.2,
+   0.035,
+   1.0
+  ],
+  "que": "Lienzo abstracto claro con trazos oscuros (\"z\" = borde de abajo)",
+  "op": "semilla: número"
+ },
+ "parrilla": {
+  "tipo": "caja",
+  "medidas": [
+   1.5,
+   0.72,
+   2.4
+  ],
+  "que": "Parrilla empotrada con campana negra y leñero",
+  "op": "acero: true, o el material (negro mate), da revoque con marco, cierre y puertas de metal; cuerpo: material; cierre: 0 a 1, cuánto baja"
+ },
+ "mesa de exterior": {
+  "tipo": "mesa",
+  "medidas": [
+   2.6,
+   1.05,
+   0.75
+  ],
+  "que": "Mesa de tablas de madera agrisada entre dos pórticos de acero",
+  "op": "madera, marco: materiales"
+ },
+ "silla de exterior": {
+  "tipo": "silla",
+  "medidas": [
+   0.5,
+   0.54,
+   0.82
+  ],
+  "que": "Silla de madera agrisada, asiento de dos tablas y respaldo de una tabla curva",
+  "op": "madera: material"
+ },
+ "farol de soga": {
+  "tipo": "cilindro",
+  "medidas": [
+   0.19,
+   0.19,
+   0.24
+  ],
+  "que": "Farol de vidrio con soga y vela"
+ },
+ "reposera de aluminio": {
+  "tipo": "caja",
+  "medidas": [
+   0.75,
+   2.0,
+   0.85
+  ],
+  "que": "Reposera de aluminio gris claro con listones y colchoneta gruesa",
+  "op": "marco, tela: materiales; respaldo: grados"
+ },
+ "mesita de aluminio": {
+  "tipo": "mesa",
+  "medidas": [
+   0.55,
+   0.55,
+   0.33
+  ],
+  "que": "Mesita baja de aluminio gris claro, de listones"
  }
 }

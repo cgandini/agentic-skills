@@ -90,6 +90,7 @@ else:
                 X = (np.arange(W) + .5) / Q - .5; Y = (np.arange(H) + .5) / Q - .5; ix = np.clip(np.floor(X).astype(int) + dx, 0, w - 1); iy = np.clip(np.floor(Y).astype(int) + dy, 0, h - 1); fx = X - np.floor(X); fy = Y - np.floor(Y)
                 e = np.outer(fy if dy else 1 - fy, fx if dx else 1 - fx).astype(np.float32) * m2[iy][:, ix] * np.exp(-(abs(lz[iy][:, ix] - lZ) / .04) ** 2) + 1e-7 * m2[iy][:, ix]; S += C[iy][:, ix] * e[..., None]; peso += e
         S = S / np.maximum(peso, 1e-9)[..., None] * (m1 * (peso > 0))[..., None]
+        S *= cv2.GaussianBlur(np.clip((250 - im.max(2).astype(np.float32)) / 22, 0, 1), (0, 0), 9)[..., None]      # burnt whites get no correction: fade it out before them, or its edge shows as a torn line
         sal = np.exp(LOG(im) + S) - 6; cv2.imwrite(os.path.join(a.png, f'{t:04d}.png'), np.clip(sal + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1]); return float(np.abs(C).mean())
     from collections import deque
     with ThreadPoolExecutor(a.hilos) as ex:

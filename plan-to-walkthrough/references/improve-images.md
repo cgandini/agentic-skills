@@ -77,4 +77,10 @@ Ask of every finished picture: would a photographer have left this light like th
 - Ovens: "a plain narrow brushed steel strip on top, one horizontal handle and plain black glass; no knobs, no display, no logo". It may still draw a display.
 - Erase very small inventions (letters, displays, a joint, a latch) by hand on the finished picture instead of generating again, and say so in the notes.
 - If you leave the page while it generates, the picture shown is still the render: open the history and download the last version.
-- The upload tool refuses files with hard links: upload a copy.
+- The address is flow.google.com. The upload tool refuses files with hard links: upload a copy. After uploading, do not reload the page until the tiles show the pictures: it cancels the upload.
+- **30/12/2026, a house of 163 m2, 25 pictures in one afternoon, 0 credits.** Several pictures can generate at once: send one, leave after about 4 seconds, open the next.
+- **Never name in the common text a material that is not in that picture.** "Natural stone wall" in the text of all the exteriors put stone on a plain pillar of the gallery. One text per group: with stone, without stone, interior.
+- Small things far away or behind glass are where it invents most: a ceiling fan, a steel barbecue, another shelf material, erased door frames. The line check gave 0.93 to 0.98 on those. Enlarge **the background** of every picture, not only the subject.
+- For those, do not generate again: put the piece of the render back, from a list of rectangles, with `cv2.seamlessClone` when plain walls surround it, and with colour fitted on the ring when it is on a dark or contrasty edge. Rectangle edges go on plain areas, never through a cabinet front (it leaves a gradient).
+- Portraits on a 3:4 canvas with grey bars came back exact: crop with the same fractions.
+- **Changing one piece in finished pictures** (two loungers, 5 pictures at the first try, 0 credits): new render from the same camera, `parche_render.py` puts the piece into the approved photo, that composite goes through Flow ("only X was pasted in and still looks computer generated; change only it"), and from the result **only the box around the piece** is kept. Outside the box Flow had reinvented the barbecue again.

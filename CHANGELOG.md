@@ -9,6 +9,14 @@ One version per repository, tagged in git. Each `SKILL.md` also carries its own 
 ### Agregado / Added
 - `floor-plans` y `plan-to-walkthrough`: sus README muestran un ejemplo real paso a paso, con imágenes y un GIF del recorrido (`docs/media/` de cada skill).
   `floor-plans` and `plan-to-walkthrough`: their READMEs show a real example step by step, with pictures and a GIF of the walkthrough (`docs/media/` in each skill).
+- `plan-to-walkthrough` 1.1: la biblioteca pasa de 71 a 101 piezas y de 69 a 95 materiales. Suma, entre otras, un living modular, mesas y sillas de roble, isla y cocina de pared, parrilla, mesa y sillas de exterior, reposeras de aluminio, cortinas, sanitarios de pie, tendedero y pileta de fibra. Dibujadas por código, sin modelos nuevos que bajar; la cama tapizada y la mesada de pared a pared usan además modelos de BlenderKit que ya estaban en la lista.
+  `plan-to-walkthrough` 1.1: the library grows from 71 to 101 pieces and from 69 to 95 materials. Among others, a modular living room, oak tables and chairs, island and wall kitchen, barbecue, outdoor table and chairs, aluminium loungers, curtains, floor-standing bathroom fixtures, drying rack and fibreglass pool. Drawn by code, with no new models to download; the upholstered bed and the wall-to-wall vanity also use BlenderKit models that were already on the list.
+- `plan-to-walkthrough`: programas nuevos `foto_real.py` (acabado de foto, última pasada), `parche_render.py` (un cambio chico sobre fotos ya terminadas), `fondo_lejos.py` (un paisaje lejano que salta) y `piedra_esquina.py` (piedra que da vuelta la esquina); `terreno.huecos` para una pileta enterrada; y lo aprendido en dos casas reales.
+  `plan-to-walkthrough`: new programs `foto_real.py` (photographic look, last pass), `parche_render.py` (a small change on finished photos), `fondo_lejos.py` (a far landscape that jumps) and `piedra_esquina.py` (stone that turns a corner); `terreno.huecos` for a sunken pool; and what was learned on two real houses.
+
+### Corregido / Fixed
+- `plan-to-walkthrough`: `previa.py --suelo` no medía el piso en una toma continua; `mapa_libre.py` abría el modelo antes de saber cuál era; `luz_fija.py` dejaba bordes rotos junto a los blancos quemados; plantas vecinas y cortinas delante de una ventana ya no dan aviso falso.
+  `plan-to-walkthrough`: `previa.py --suelo` did not measure the floor of a continuous take; `mapa_libre.py` opened the model before knowing which one; `luz_fija.py` left torn edges beside burnt whites; neighbouring plants and curtains in front of a window no longer raise a false warning.
 
 ## [2.1.0] - 2026-12-28
 

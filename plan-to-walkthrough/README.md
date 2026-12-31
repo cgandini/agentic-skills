@@ -53,7 +53,7 @@ Una computadora con buena placa de video ayuda: en un Mac M2 Max, un cuadro de 1
 
 ### La biblioteca de muebles y materiales
 
-La skill trae un catálogo de 71 muebles, artefactos y plantas (`biblioteca/catalogo.jpg`) y 69 materiales (`biblioteca/materiales.jpg`). En el repositorio viene lo que se puede repartir y pesa poco: el catálogo, la lista de materiales, las imágenes y nuestras texturas. El resto se baja:
+La skill trae un catálogo de 101 muebles, artefactos y plantas (`biblioteca/catalogo.jpg`) y 95 materiales (`biblioteca/materiales.jpg`). En el repositorio viene lo que se puede repartir y pesa poco: el catálogo, la lista de materiales, las imágenes y nuestras texturas. El resto se baja:
 
 ```bash
 python3 scripts/fetch_library.py --list      # qué hay y qué falta
@@ -137,7 +137,7 @@ A computer with a good GPU helps: on an M2 Max Mac, one 1280x720 Cycles frame ta
 
 ### The furniture and materials library
 
-The skill comes with a catalogue of 71 pieces of furniture, fixtures and plants (`biblioteca/catalogo.jpg`) and 69 materials (`biblioteca/materiales.jpg`). The repository ships what may be shared and is light: the catalogue, the material list, the pictures and our own textures. The rest is downloaded: `python3 scripts/fetch_library.py --list` says what is missing, and `python3 scripts/fetch_library.py` downloads the free CC0 pieces from Poly Haven and ambientCG (about 650 MB).
+The skill comes with a catalogue of 101 pieces of furniture, fixtures and plants (`biblioteca/catalogo.jpg`) and 95 materials (`biblioteca/materiales.jpg`). The repository ships what may be shared and is light: the catalogue, the material list, the pictures and our own textures. The rest is downloaded: `python3 scripts/fetch_library.py --list` says what is missing, and `python3 scripts/fetch_library.py` downloads the free CC0 pieces from Poly Haven and ambientCG (about 650 MB).
 
 BlenderKit furniture (beds, wishbone chair, wall-hung toilet and bidet, shower, taps, lamps, olive, agave, grasses) comes under a license that does not allow sharing it: `biblioteca/LICENSES.md` says how to get each one with a free account. Without them the model still builds: that piece is drawn as a plain block and the program says which one is missing.
 

@@ -25,10 +25,10 @@ ap.add_argument("--out", required=True)
 ap.add_argument("--paso", type=float, default=0.05)
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 proy, g = camara.cargar(a.recorrido), previa.cargar_gancho(a.gancho)
-if getattr(g, "BLEND", None) and bpy.data.filepath != g.BLEND:
-    bpy.ops.wm.open_mainfile(filepath=g.BLEND)
 if hasattr(g, "configurar"):
     g.configurar(proy)
+if getattr(g, "BLEND", None) and bpy.data.filepath != g.BLEND:
+    bpy.ops.wm.open_mainfile(filepath=g.BLEND)
 g.armar("workbench")
 x0, y0, x1, y1 = map(float, a.zona.split(","))
 h, zs = a.paso, proy.get("suelo_z", 0.0)

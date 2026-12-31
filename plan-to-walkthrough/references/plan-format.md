@@ -116,7 +116,7 @@ Per shot, in `recorrido.json`: `"techo": "oculto"`, or `"techo": [0.45, 0.88]` t
 ## exterior
 | Key | Meaning |
 |---|---|
-| `terreno` | `{"z": -0.32, "material", "lado": 160}`. Below the floor of the house |
+| `terreno` | `{"z": -0.32, "material", "lado": 160, "huecos": [[x from, y from, x to, y to]]}`. Below the floor of the house. `huecos`: rectangles left open, for a sunken pool (`pileta de fibra`): the hole goes under its rim, 2 to 4 cm inside the outer edge |
 | `pisos` | Decks and paths: `{"nombre", "poligono", "z", "material"}` |
 | `escalones` | `{"desde": [x, y] middle of the top edge, "baja_hacia": bearing, "ancho", "cantidad", "huella", "z": top level, "material"}`. The rise is worked out so the last one lands on the ground |
 | `fondo` | Nothing: plain sky. `{"hdri": file}`. Or `{"panorama": picture, "rumbo": bearing of its middle, "abarca": degrees it covers, "distancia": 60, "horizonte": 0.5}`; with `abarca` 360 it wraps the whole sky. `fuerza`: brightness |

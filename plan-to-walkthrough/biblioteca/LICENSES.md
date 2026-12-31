@@ -24,8 +24,8 @@
 | ch24_wishbone_chair | polimesh | silla wishbone |
 | wall_hung_toilet, wall_hung_bidet | Agustin Paternoster | inodoro y bidet suspendidos |
 | black_shower_system | Dovydas Alytas | ducha |
-| axor_wall_faucet | Jakub Marciak | grifería de la bacha |
-| minimalist_bathroom_vanity | Arman Khachatryan | bacha de piedra, vaso y frasco |
+| axor_wall_faucet | Jakub Marciak | grifería de la bacha y de la mesada de pared a pared |
+| minimalist_bathroom_vanity | Arman Khachatryan | bacha y mesada de pared a pared: bacha de piedra, vaso y frasco |
 | bed_slipson | Vixymiles | sábana, acolchado y almohadas |
 | bed_ultima_throw | Mohammed Fouad | manta de los pies |
 | kloe_rattan_pendant, sepherina_rattan_pendant | Duy Ngo | lámparas de ratán |

@@ -109,3 +109,34 @@ The first real project was a cabin of three stone volumes on a deck, with a lake
 - Then a person saw what the numbers had left out: around 1:30 the lake and the mountains changed. `control_luz.py` and `luz_fija.py` stop at 60 m. A check that covers only the house does not speak for the landscape: look at it apart.
 - Three causes together: another texture on the hills in every still, water going from grey-blue to teal, and a straight edge between lake and shore that slid 5 degrees in two seconds, because some stills painted water where the model has land. The first two are solved by `paisaje_fijo.py`; the third needs a decision about what is there, written once in a hook.
 - Not every change is a fault: water seen from above is teal and from low down grey, and a hill gets lighter when the camera comes out from behind a pane of glass. Correcting those makes the video worse.
+
+## 28 to 30 December 2026: a second real house, one continuous take (137 s, 3,296 frames, 0 paid credits in the film)
+
+**Clips with cuts were tried first and rejected.** Nine separate Flow clips are not a walkthrough: the film is one continuous take, and the grey video is approved before any finish or any credit is spent (269 credits had been spent without that approval).
+
+Grey stage:
+- `previa.py --suelo` did not measure the floor for a `continuo` shot, and the camera walked at 1.18 m indoors. Fixed: it reads the stops on foot, those with `[x, y]`. Run it again when the path goes somewhere new, and look at the eye height in the grey video.
+- Doors that are closed in the stills hide a wrong swing. Before opening them for the walk, compare every swing with the plan: three were wrong.
+- Doors of 0.75 m leave about 0.28 m each side: the path has to cross them square and centred, also on the way back.
+- In a tiny room the camera enters looking at the best wall, turns to the fixture beside the door from the far corner, and walks out facing the door. Backing out never showed the toilet. When `rumbo` goes on turning instead of coming back, subtract 360 from the later stops and nothing else changes. Do not add a `lente` in the middle of an existing take: it changes the lens of hundreds of frames around it.
+- The falling roof has to start above the camera, not only high: with the camera at 36 m, `techo_desde` 24 pops in and 48 falls in from outside the picture.
+
+Finish:
+- The approved stills of the house are the best start: give them passes with their own cameras (lens shift = picture moved) and list them in `fotos`. Six of them covered 72 to 91% of the living room. About 60 finished stills covered the 137 seconds.
+- A still made with the front door closed can carry a false glow or ghosts to the frames of the door crossing: take it out of the crossing.
+- Slivers of another colour behind window mullions are floor that every still hides behind a mullion. A still from another position fills them; one more from the same path does not.
+- Loose parts of a door (long pulls) modelled apart stay in the air when the leaf opens: move them with the leaf in the hook.
+- Ceiling lamps of small rooms were modelled above the ceiling, so those rooms came out black. Check the height of every lamp and that every room is in `cuartos` before the base render.
+- Outdoors use the same exposure as the approved photos, from the start.
+- `acabado_continuo.py` uses only the stills nearest in frame order. When the camera comes back to a room, list the useful stills again at that later frame, with `{pases, base, cuadro}`.
+- When something appears twice (a lamp, a handle), render that frame once without each neighbouring still: the culprit shows in half a minute. Leave it out only of that stretch and blend the ends over 10 frames.
+- A material that ends where a still ends (street, deck) must come from one source: make that surface transparent in the stills that only show part of it.
+- `luz_fija.py` left torn edges beside burnt whites; it now fades the correction before them.
+- After removing old stills from a stretch, look at the pictures on the walls: one seen almost edge-on was repainted with another drawing. Take it back from the 3D render by exact position.
+- Outlines of a still on a plain wall survive `luz_fija.py` as a faint line. On plain walls keep the render and only the blurred light of the finish. Leave burnt whites out of that average.
+
+A more photographic look, and changes:
+- Two things, in this order: (1) in Flow, ask for the photograph and not for the finish: full frame camera and shift lens, exterior a little brighter than the room, true contact shadows, plaster barely textured, real folds and seams, "no HDR, no plastic skin, no oversharpening, no saturated colours"; (2) `foto_real.py` as the very last pass over photos and film. Grain .6 for photos, strength .6 for the plans seen from above. `--pases` also smooths the stairs on thin edges, and `--jpg` keeps 3,296 frames at 1920 in about 2 GB.
+- Small change, approved photos: do not go back to Flow. `parche_render.py` takes only what changed from the new render of the same camera. In the film, only the frames where the piece is visible need a new base: compute them first by projecting it on the old depth (240 frames of 3,296 here).
+- `fondo_lejos.py` comes from the repair of one window. On a frame damaged on purpose it gave back the approved picture, pixel for pixel, wherever a good frame saw the place.
+- The finished walk was asked for at 1.5x (137 s to 92 s): same frames at 36 per second. Offer that speed from the grey video on.

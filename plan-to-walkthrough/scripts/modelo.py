@@ -76,9 +76,9 @@ def leer_biblioteca(nombre: str) -> dict:
 
 PIEZAS = leer_biblioteca("catalogo.json")
 # Pieces drawn in piezas.py that borrow parts of a bought model (BlenderKit, not in the public repository)
-USA_MODELOS = {"cama": ["bed_slipson.blend", "bed_ultima_throw.blend"], "silla wishbone": ["ch24_wishbone_chair.blend"],
+USA_MODELOS = {"cama": ["bed_slipson.blend", "bed_ultima_throw.blend"], "cama tapizada": ["bed_slipson.blend"], "silla wishbone": ["ch24_wishbone_chair.blend"],
                "inodoro suspendido": ["wall_hung_toilet.blend"], "bidet suspendido": ["wall_hung_bidet.blend"],
-               "bacha": ["axor_wall_faucet.blend"], "ducha": ["black_shower_system.blend"]}
+               "bacha": ["minimalist_bathroom_vanity.blend", "axor_wall_faucet.blend"], "mesada de pared a pared": ["minimalist_bathroom_vanity.blend", "axor_wall_faucet.blend"], "ducha": ["black_shower_system.blend"]}
 for _n, _d in leer_biblioteca("materiales.json").items():
     MATERIALES.setdefault(_n, {k: (de_biblioteca(v) if k == "textura" else v) for k, v in _d.items()})
 
@@ -1243,6 +1243,9 @@ def resolver_muebles(pl, T, av) -> list:
     return R
 
 
+PLANTAS = ("helecho", "hoja grande", "arbusto", "arbol fino", "pampa", "mata de pasto", "agave", "olivo", "othonna", "rooibos", "didelta", "arbusto de ramas", "arbusto grande", "pasto seco", "arbol de copa")
+
+
 def revisar_muebles(F, M, V, A, av) -> None:
     pisa = lambda f: f["z1"] - f["z0"] <= 0.03              # rugs
     puertas = []
@@ -1268,15 +1271,16 @@ def revisar_muebles(F, M, V, A, av) -> None:
                     if k > 0.005:
                         (av.error if k > 0.02 else av.aviso)(donde, f"goes {k * 100:.0f} cm into wall {m['id']} ({nombre})")
                         break
+        abierta = f["datos"].get("pieza") == "cortina" and (f["datos"].get("op") or {}).get("lados") != "cerrada"     # its place is in front of a door or a window
         if pisa(f):
             continue
         dichas = set()
         for o, que, pol in puertas:
-            if o["id"] not in dichas and f["z0"] < o["z1"] - 0.05 and penetra(f["pol"], pol) > 0.02:
+            if not (abierta and que == "the way through") and o["id"] not in dichas and f["z0"] < o["z1"] - 0.05 and penetra(f["pol"], pol) > 0.02:
                 dichas.add(o["id"])
                 av.error(donde, f"blocks {que} of {o['tipo']} {o['id']}")
         for o in V:
-            if o["tipo"] in ("ventana", "paño fijo") and f["z0"] < o["z1"] and f["z1"] > o["z0"] + 0.10:
+            if not abierta and o["tipo"] in ("ventana", "paño fijo") and f["z0"] < o["z1"] and f["z1"] > o["z0"] + 0.10:
                 h = o["m"]["h"] + 0.15
                 if penetra(f["pol"], np.array([mundo(o, p) for p in ((-o["w"] / 2, -h), (o["w"] / 2, -h), (o["w"] / 2, h), (-o["w"] / 2, h))])) > 0.05:
                     av.aviso(donde, f"covers part of {o['tipo']} {o['id']}")
@@ -1285,7 +1289,8 @@ def revisar_muebles(F, M, V, A, av) -> None:
                 continue
             k = penetra(f["pol"], g["pol"])
             sillas = {f["tipo"], g["tipo"]} & {"silla"} and {f["tipo"], g["tipo"]} & {"mesa", "escritorio", "isla"}
-            if k > (0.30 if sillas else 0.02):              # a chair may be tucked under a table
+            matas = all(q["datos"].get("pieza") in PLANTAS for q in (f, g))      # leaves of neighbouring plants mix: a planting bed is not a row of pots
+            if k > (0.75 if matas else 0.30 if sillas else 0.02):              # a chair may be tucked under a table
                 av.error(donde, f"overlaps {g['id']} by {k * 100:.0f} cm")
 
 
@@ -1341,6 +1346,12 @@ def revisar_exterior(casa, av) -> None:
     """Decks, paths and steps. Two of them on the same level never share a face: the later one goes 4 mm lower."""
     pl, ext, zt = casa["pl"], casa["ext"], casa["zt"]
     puestos = [(q["pol"], 0.0, q["id"]) for q in casa["ambientes"]]
+    casa["huecos"] = []
+    for i, h in enumerate((ext.get("terreno") or {}).get("huecos", [])):
+        if not (isinstance(h, list) and len(h) == 4 and all(map(es_num, h)) and h[0] < h[2] and h[1] < h[3]):
+            av.error(f"exterior terreno hueco {i + 1}", "a hole is [x from, y from, x to, y to], in metres")
+        else:
+            casa["huecos"].append(h)
     casa["pisos"] = []
     for i, d in enumerate(ext.get("pisos", [])):
         nombre = d.get("nombre", f"piso {i + 1}")
@@ -1950,9 +1961,19 @@ def construir(casa) -> None:
     cx, cy = centro(casa)
     if zt is not None:
         t, r = casa["ext"]["terreno"], casa["ext"]["terreno"].get("lado", 160) / 2
-        objeto("Terreno", [(cx - r, cy - r, zt), (cx + r, cy - r, zt), (cx + r, cy + r, zt), (cx - r, cy + r, zt)], [[0, 1, 2, 3]],
-               [mat(t.get("material", "terreno"))], [0], "Exterior", clase="terreno", suelo=True)
+        V, C = malla_terreno(cx - r, cy - r, cx + r, cy + r, casa["huecos"])
+        objeto("Terreno", [(x, y, zt) for x, y in V], C, [mat(t.get("material", "terreno"))], [0] * len(C), "Exterior", clase="terreno", suelo=True)
     cielo_y_fondo(casa, cx, cy)
+
+
+def malla_terreno(x0, y0, x1, y1, huecos) -> tuple:
+    """The ground as a grid of quads with rectangular holes, such as the one of a sunken pool."""
+    xs = sorted({x0, x1, *[v for h in huecos for v in (h[0], h[2])]})
+    ys = sorted({y0, y1, *[v for h in huecos for v in (h[1], h[3])]})
+    V, n = [(x, y) for y in ys for x in xs], len(xs)
+    C = [[j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i] for j in range(len(ys) - 1) for i in range(n - 1)
+         if not any(h[0] < (xs[i] + xs[i + 1]) / 2 < h[2] and h[1] < (ys[j] + ys[j + 1]) / 2 < h[3] for h in huecos)]
+    return V, C
 
 
 def centro(casa) -> tuple:

@@ -55,6 +55,9 @@ Defaults for a house, unless the brief says otherwise. If `plan-to-walkthrough` 
 - Bedrooms with glass doors to the garden. Bathrooms and dressing room with high, long, thin awning windows. Skylights only where no window is possible.
 - Front rooms at least 1 m higher than the bedrooms (3.80 and 2.80 inside). Give beams, slab and parapet as preliminary, for the engineer.
 - Covered place for the car at the side of the living.
+- Guest toilet near the living, 1.50 x 1.40: counter from wall to wall opposite the door, basin and mirror **in the centre of that wall**, toilet beside the door. Write the free space in front of the toilet and warn when it is under 0.60 m.
+- Laundry door in glazed aluminium, 0.90 x 2.10, opening outwards, with solid wall above it.
+- "Antebaño" and "toilette" get mixed up in conversation: when a change names one, repeat which room it is, by its place, before drawing.
 - Furniture in the plan is a decision, not decoration: the desk away from doors and wardrobes, no bare walls in the kitchen, the big sofa looking at the view.
 
 ## 2b. Look for references on ArchDaily before designing
